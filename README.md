@@ -1,0 +1,39 @@
+# The Wonder Bakery — website
+
+A clean, static marketing site for The Wonder Bakery (Kadayanallur, Tamil Nadu). Next.js App Router, statically exported — no client-side 3D, no scroll-hijacking, just fast static HTML with a few tasteful reveal-on-scroll fades that respect `prefers-reduced-motion`.
+
+## Status
+
+**This is a draft build.** All copy, contact details, and hours in [`content/site-content.ts`](content/site-content.ts) are placeholders pending the owner's review — see the checklist at the top of that file and the "Before launch" list below. The site carries a small dismissible "draft" badge for the same reason.
+
+## Getting started
+
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build      # static export to ./out
+npm run lint
+```
+
+## Deploying to Netlify
+
+`netlify.toml` is already configured: build command `npm run build`, publish directory `out`. Connect the repository in Netlify (or run `netlify deploy`) — no server runtime or plugin is needed since the site is a static export.
+
+## Design system
+
+Design tokens live in [`app/globals.css`](app/globals.css) (Tailwind v4's CSS-native `@theme`, no separate config file): a warm linen/ivory palette (`--color-linen`, `--color-linen-deep`, `--color-ivory`), ink text tones (`--color-ink`, `--color-ink-dim`, `--color-ink-faint`), an amber accent (`--color-amber`, `--color-amber-deep`), and a dark espresso tone used for the footer/draft badge. Display type is Fraunces (serif), body type is Work Sans — both loaded via `next/font` in `app/layout.tsx`.
+
+Every section renders real semantic HTML (headings, menu text, address, hours) with no render-tier branching. The only motion is `components/ui/RevealOnScroll.tsx` (an opacity/translate fade on viewport entry) and a slow photo crossfade in the hero — both skip straight to their final state under `prefers-reduced-motion`.
+
+## Before launch — owner checklist
+
+- [ ] Real phone number (`business.phoneDisplay` / `phoneE164`)
+- [ ] Real WhatsApp number (`business.whatsappE164`)
+- [ ] Business hours (`business.hours`)
+- [ ] Exact Facebook page URL (`business.facebookUrl`)
+- [ ] Confirm Instagram URL (`business.instagramUrl`) still matches
+- [ ] Exact Google Business Profile pin — replace the approximate town-level `business.geo` coordinates
+- [ ] Any real stats to show (years open, items baked/day) — add to the `stats` array, or leave empty to keep that strip hidden
+- [ ] Sign off on the hero headline/subhead and menu-highlight copy (all marked draft)
+- [ ] Set `seo.siteUrl` to the real production domain
+- [ ] Confirm NAP (name/address/phone) matches Justdial, Instagram, Facebook, and Google Business Profile exactly

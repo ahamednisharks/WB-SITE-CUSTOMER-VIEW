@@ -1,0 +1,90 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { InstagramIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
+import { business } from "@/content/site-content";
+
+const NAV_LINKS = [
+  { label: "Menu", href: "#showcase" },
+  { label: "Custom Cakes", href: "#custom-cakes" },
+  { label: "Story", href: "#story" },
+  { label: "Visit", href: "#visit" },
+];
+
+function UtilityBar() {
+  return (
+    <div className="hidden border-b border-ink-faint/60 bg-espresso sm:block">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-2 text-xs text-espresso-dim">
+        <span className="inline-flex items-center gap-1.5">
+          <PinIcon className="h-3.5 w-3.5" />
+          {business.locality}, {business.region}
+        </span>
+
+        <div className="flex items-center gap-5">
+          {business.phoneE164 ? (
+            <a href={`tel:${business.phoneE164}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-amber">
+              <PhoneIcon className="h-3.5 w-3.5" />
+              {business.phoneDisplay}
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 opacity-70">
+              <PhoneIcon className="h-3.5 w-3.5" />
+              {business.phoneDisplay}
+            </span>
+          )}
+          <a
+            href={business.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-amber"
+          >
+            <InstagramIcon className="h-3.5 w-3.5" />
+            {business.instagramHandle}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SiteHeader() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur transition-[background-color,border-color,box-shadow] duration-300 supports-[backdrop-filter]:bg-linen/70 ${
+        scrolled ? "border-ink-faint bg-linen/85 shadow-[0_1px_0_rgba(42,26,16,0.05)]" : "border-transparent bg-linen/40"
+      }`}
+    >
+      <UtilityBar />
+
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <a href="#top" className="font-display text-lg tracking-wide text-ink">
+          {business.name}
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-ink-dim sm:flex">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href} className="transition-colors hover:text-amber-deep">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <a
+          href="#visit"
+          className="rounded-full bg-ink px-4 py-2 text-xs font-medium tracking-wide text-linen transition-colors hover:bg-amber-deep sm:text-sm"
+        >
+          Order on WhatsApp
+        </a>
+      </div>
+    </header>
+  );
+}

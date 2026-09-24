@@ -1,0 +1,273 @@
+/**
+ * Single source of truth for all copy, business facts, and structured data
+ * inputs. Everything on this page is DRAFT pending the bakery owner's review.
+ *
+ * ============================================================
+ * BEFORE LAUNCH — fields the owner must confirm or supply:
+ * ============================================================
+ *  1. business.phoneDisplay / business.phoneE164   (currently placeholder)
+ *  2. business.whatsappE164                          (currently placeholder)
+ *  3. business.hours                                 (currently placeholder)
+ *  4. business.facebookUrl                           (confirm exact URL)
+ *  5. business.instagramUrl                          (confirm exact URL)
+ *  6. business.geo                                   (town-level approximate —
+ *     replace with the exact Google Maps pin for the shop)
+ *  7. stats                                          (empty — add only real,
+ *     verifiable numbers; leave empty to keep the stats strip hidden)
+ *  8. hero.headline / hero.subhead                   (draft copy for approval)
+ *  9. seo.siteUrl                                    (placeholder domain —
+ *     set to the real production URL before launch)
+ * 10. public/images/*                                (most images are stock
+ *     placeholders, not the bakery's own photos — several carry visible
+ *     watermarks (Pngtree, Vecteezy) and one shows a different company's
+ *     packaged product; replace all of these with the owner's own photos
+ *     before launch, including the 7 cake photos currently wired in, which
+ *     are unwatermarked but still of unverified license/origin)
+ * ============================================================
+ */
+
+export const business = {
+  name: "The Wonder Bakery",
+  positioning: "Cakes, sweets & the daily cup — baked in Kadayanallur.",
+  addressLine: "Parasurama Purum, opposite Aysha Clinic",
+  locality: "Kadayanallur",
+  region: "Tamil Nadu",
+  postalCode: "",
+  country: "IN",
+  countryName: "India",
+
+  // PLACEHOLDER — replace before launch. Kept obviously fake so it can't be
+  // mistaken for a working number.
+  phoneDisplay: "+91 00000 00000",
+  phoneE164: "",
+
+  // PLACEHOLDER — replace before launch.
+  whatsappE164: "",
+  whatsappMessage: "Hi! I'd like to order from The Wonder Bakery.",
+
+  // PLACEHOLDER — confirm hours with the owner.
+  hours: [] as { days: string; time: string }[],
+
+  instagramHandle: "@the_wonder_bakery",
+  instagramUrl: "https://www.instagram.com/the_wonder_bakery/",
+
+  // PLACEHOLDER — confirm exact Facebook page URL with the owner.
+  facebookUrl: "",
+
+  // Town-level approximate coordinates for Kadayanallur, Tamil Nadu — NOT the
+  // exact shop location. Replace with the precise pin from Google Business
+  // Profile / "What's here" before launch.
+  geo: {
+    lat: 9.073,
+    lng: 77.283,
+    approximate: true,
+  },
+} as const;
+
+export const seo = {
+  siteUrl: "https://thewonderbakery.example", // PLACEHOLDER — set real domain before launch
+  title: "The Wonder Bakery — Kadayanallur",
+  description:
+    "Cakes, sweets, kaaram, tea, coffee, ice cream & shawarma from The Wonder Bakery in Kadayanallur, Tamil Nadu. Order for pickup or stop by Parasurama Purum, opposite Aysha Clinic.",
+  ogImageAlt: "The Wonder Bakery — Kadayanallur",
+} as const;
+
+export const hero = {
+  eyebrow: "The Wonder Bakery · Kadayanallur",
+  // DRAFT — pending owner approval
+  headline: ["Baked the way", "Kadayanallur remembers it."],
+  // DRAFT — pending owner approval
+  subhead:
+    "Cakes, sweets, kaaram, tea, coffee, ice cream and shawarma — made fresh, every day, around the corner from Aysha Clinic.",
+  primaryCta: { label: "See today's menu", href: "#showcase" },
+  secondaryCta: { label: "Order on WhatsApp", href: "#visit" },
+} as const;
+
+export type MenuItem = {
+  id: string;
+  name: string;
+  price?: string;
+  image?: string;
+};
+
+export type ShowcaseItem = {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  priceNote?: string;
+  items?: MenuItem[];
+  icon: "cake" | "snack" | "cup" | "ice-cream" | "wrap";
+};
+
+// DRAFT descriptions — pending owner review for accuracy and pricing.
+export const showcaseItems: ShowcaseItem[] = [
+  {
+    id: "cakes",
+    number: "01",
+    title: "Cakes",
+    description: "Celebration and everyday cakes, made to order.",
+    icon: "cake",
+    items: [
+      // No photo yet — the supplied file has a checkerboard pattern baked into
+      // the pixels (not real transparency) that shows as a visible glitch.
+      { id: "white-forest", name: "White Forest", price: "₹650" },
+      // No photo yet — the supplied file had a visible stock-site watermark.
+      { id: "red-velvet", name: "Red Velvet", price: "₹700" },
+      // No photo yet — same baked-in checkerboard issue as White Forest.
+      { id: "black-forest", name: "Black Forest", price: "₹600" },
+      { id: "butterscotch", name: "Butterscotch", price: "₹380", image: "/images/butterscotch.jpeg" },
+      { id: "vanilla", name: "Vanilla", price: "₹360", image: "/images/vanilla.jpeg" },
+      { id: "strawberry", name: "Strawberry", price: "₹360", image: "/images/strawberry.jpeg" },
+      { id: "plain-cake", name: "Plain Cake", price: "₹10/pc", image: "/images/plain-cake.jpeg" },
+      // No photo yet — the supplied file had a visible stock-site watermark.
+      { id: "pudding-cake", name: "Pudding Cake", price: "₹10/pc" },
+      { id: "fruit-cake", name: "Fruit Cake", price: "₹12/pc", image: "/images/fruit-cake.png" },
+      // No photo yet — the supplied file showed a different company's packaged product.
+      { id: "plum-cake", name: "Plum Cake", price: "₹15/pc" },
+    ],
+  },
+  {
+    id: "sweets",
+    number: "02",
+    title: "Sweets & Kaaram",
+    description: "Traditional sweets and spiced snacks, done the classic way.",
+    icon: "snack",
+    items: [
+      { id: "egg-puffs", name: "Egg Puffs", price: "₹15", image: "/images/egg-puffs.jpeg" },
+      { id: "veg-puffs", name: "Veg Puffs", price: "₹15", image: "/images/veg-puffs.jpeg" },
+      { id: "chicken-samosa", name: "Chicken Samosa", price: "₹15" },
+      { id: "egg-sandwich", name: "Egg Sandwich", price: "₹20", image: "/images/egg-sandwich.jpeg" },
+      { id: "chicken-sandwich", name: "Chicken Sandwich", price: "₹20", image: "/images/chicken-sandwich.jpeg" },
+      { id: "mini-pizza", name: "Mini Pizza", price: "₹20", image: "/images/mini-pizza.jpeg" },
+      { id: "chicken-roll", name: "Chicken Roll", price: "₹20", image: "/images/chicken-roll.jpeg" },
+    ],
+  },
+  {
+    id: "tea-coffee",
+    number: "03",
+    title: "Tea & Coffee",
+    description: "The daily cup and the rest of the drinks counter — hot, strong, and ready when you are.",
+    icon: "cup",
+    items: [
+      // No photo yet — the supplied file has a baked-in checkerboard artifact.
+      { id: "tea", name: "Tea (Masala Chai)", price: "₹10" },
+      // No photo yet — same baked-in checkerboard issue as Tea.
+      { id: "ginger-tea", name: "Ginger Tea", price: "₹10" },
+      { id: "lemon-tea", name: "Lemon Tea", price: "₹10", image: "/images/lemon-tea.jpeg" },
+      { id: "green-tea", name: "Green Tea", price: "₹10", image: "/images/green-tea.jpeg" },
+      { id: "coffee", name: "Coffee", price: "₹10" },
+      // No photo yet — the supplied file shows the Nescafé trademark/logo.
+      { id: "coffee-nescafe", name: "Coffee (Nescafe)", price: "₹10" },
+      { id: "sukku-coffee", name: "Sukku Coffee", price: "₹10" },
+      { id: "karupatti-coffee", name: "Karupatti Coffee", price: "₹15" },
+      { id: "badam-milk", name: "Badam Milk", price: "₹15", image: "/images/badam-milk.jpeg" },
+      { id: "boost", name: "Boost", price: "₹15" },
+      { id: "horlicks", name: "Horlicks", price: "₹15" },
+    ],
+  },
+  {
+    id: "ice-cream",
+    number: "04",
+    title: "Ice Cream",
+    description: "Cool treats for the Kadayanallur afternoon heat.",
+    icon: "ice-cream",
+  },
+  {
+    id: "shawarma",
+    number: "05",
+    title: "Shawarma",
+    description: "The quick-eats side of the menu, wrapped fresh to order.",
+    icon: "wrap",
+  },
+];
+
+// Hand-picked, not sales-ranked — do not add prices, ratings, or "bestseller"
+// counts here without a real source.
+export type MenuHighlight = { id: string; name: string; categoryId: string };
+
+export const menuHighlights: MenuHighlight[] = [
+  { id: "red-velvet", name: "Red Velvet", categoryId: "cakes" },
+  { id: "white-forest", name: "White Forest", categoryId: "cakes" },
+  { id: "egg-puffs", name: "Egg Puffs", categoryId: "sweets" },
+  { id: "chicken-roll", name: "Chicken Roll", categoryId: "sweets" },
+  { id: "karupatti-coffee", name: "Karupatti Coffee", categoryId: "tea-coffee" },
+  { id: "badam-milk", name: "Badam Milk", categoryId: "tea-coffee" },
+];
+
+export type FeatureHighlight = {
+  id: string;
+  icon: "wheat" | "grid" | "gift" | "heart";
+  label: string;
+  line: string;
+};
+
+// No "Fast Delivery" entry — unverified operational claim.
+export const featureHighlights: FeatureHighlight[] = [
+  { id: "ingredients", icon: "wheat", label: "Fresh Ingredients", line: "Nothing pre-mixed, nothing sitting around." },
+  { id: "variety", icon: "grid", label: "Wide Variety", line: "Cakes, sweets, kaaram, tea, coffee and more, under one roof." },
+  { id: "custom", icon: "gift", label: "Custom Orders", line: "Tell us the occasion — we'll bake for it." },
+  { id: "care", icon: "heart", label: "Made with Love", line: "Family-run, and it shows in the details." },
+];
+
+export type Occasion = {
+  id: string;
+  icon: "birthday" | "rings" | "heart" | "briefcase" | "sparkle";
+  label: string;
+};
+
+export const occasions: Occasion[] = [
+  { id: "birthday", icon: "birthday", label: "Birthday" },
+  { id: "wedding", icon: "rings", label: "Wedding" },
+  { id: "anniversary", icon: "heart", label: "Anniversary" },
+  { id: "corporate", icon: "briefcase", label: "Corporate" },
+  { id: "any", icon: "sparkle", label: "Any Occasion" },
+];
+
+export const customCakeCta = {
+  eyebrow: "Custom Orders",
+  heading: "Got an occasion in mind?",
+  // DRAFT — pending owner approval
+  body: "Tell us the date, the flavour, and the vibe — we'll take it from there.",
+  ctaLabel: "Order on WhatsApp",
+} as const;
+
+// DRAFT — pending owner approval. No years/customer-count numbers — same rule
+// as `stats` below: no unverified figures until the owner confirms them.
+export const story = {
+  eyebrow: "Our Story",
+  heading: "A family kitchen that grew into a neighbourhood bakery.",
+  body: "The Wonder Bakery started as a small kitchen in Kadayanallur and has stayed close to that idea: bake it fresh, keep it simple, and treat every order like it's for family.",
+} as const;
+
+export const instagramCta = {
+  eyebrow: "Follow Along",
+  heading: "More from the bakery, on Instagram.",
+  ctaLabel: "Follow on Instagram",
+} as const;
+
+export type CraftStep = {
+  id: string;
+  number: string;
+  title: string;
+  line: string;
+};
+
+export const craftSteps: CraftStep[] = [
+  { id: "mixing", number: "01", title: "Mixing", line: "It starts with good flour and no shortcuts." },
+  { id: "baking", number: "02", title: "Baking", line: "Low, slow, and watched the whole way." },
+  { id: "decorating", number: "03", title: "Decorating", line: "Piped, layered, finished by hand." },
+  { id: "boxing", number: "04", title: "Boxing", line: "Boxed warm and handed over with care." },
+];
+
+export type Stat = { id: string; label: string; value: number; suffix?: string };
+
+// Intentionally empty — do not fabricate numbers. Populate only with figures
+// confirmed by the owner (e.g. years open, items baked daily); the stats
+// strip stays hidden until this has real entries.
+export const stats: Stat[] = [];
+
+export const footer = {
+  positioning: "Cakes, sweets & the daily cup — baked in Kadayanallur.",
+  closingCta: "Come say hello.",
+} as const;

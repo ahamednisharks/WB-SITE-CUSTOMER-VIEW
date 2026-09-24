@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --color-linen: #f4ecd8;
+  --color-linen-deep: #eadfc2;
+  --color-ivory: #fffcf5;
+  --color-ink: #2a1a10;
+  --color-ink-dim: rgba(42, 26, 16, 0.66);
+  --color-ink-faint: rgba(42, 26, 16, 0.14);
+  --color-amber: #c98a3d;
+  --color-amber-deep: #a8702c;
+  --color-clay: #a15a3f;
+  --color-espresso: #1e1108;
+  --color-espresso-dim: rgba(244, 236, 216, 0.7);
+
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-work-sans);
+}
+
+@theme inline {
+  --color-linen: var(--color-linen);
+  --color-linen-deep: var(--color-linen-deep);
+  --color-ivory: var(--color-ivory);
+  --color-ink: var(--color-ink);
+  --color-ink-dim: var(--color-ink-dim);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-amber: var(--color-amber);
+  --color-amber-deep: var(--color-amber-deep);
+  --color-clay: var(--color-clay);
+  --color-espresso: var(--color-espresso);
+  --color-espresso-dim: var(--color-espresso-dim);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-slow-zoom: slow-zoom 18s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 16px);
+  }
+}
+
+@keyframes slow-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-linen);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ivory);
+}
+
+/* Layered so Tailwind utilities (also layered) can still win the cascade —
+   unlayered rules would beat them regardless of specificity and silently
+   block any component from overriding color/font-weight/etc. per element. */
+@layer base {
+  a {
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 600;
+  }
+}
+
+/* Global motion safety net: any animation/transition not already gated by
+   JS-level reduced-motion checks is neutralized here too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
