@@ -105,6 +105,14 @@ export const offer = {
   categoryId: "shawarma",
 } as const;
 
+// Owner-supplied special price, shown as the badge in the top-right corner of
+// the top banner (the regular Tea price stays in the menu).
+export const studentOffer = {
+  item: "Tea",
+  price: "₹7",
+  audience: "School students",
+} as const;
+
 export type MenuItem = {
   id: string;
   name: string;
@@ -203,6 +211,14 @@ export const showcaseItems: ShowcaseItem[] = [
     icon: "wrap",
   },
 ];
+
+// Owner-supplied clip shown beside the "few favourites" picks. The poster is a
+// still frame from the video, shown until the video loads.
+export const favouritesVideo = {
+  src: "/images/WB-cookies.mp4",
+  poster: "/images/WB-cookies-poster.jpg",
+  caption: "Fresh from the oven",
+} as const;
 
 // Hand-picked, not sales-ranked — do not add prices, ratings, or "bestseller"
 // counts here without a real source.

@@ -11,6 +11,17 @@ const base = {
   strokeLinejoin: "round" as const,
 };
 
+/** Badge: school students */
+export function GraduationCapIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Z" />
+      <path d="M6.5 11.3v4.4c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.4" />
+      <path d="M21.5 9v5" />
+    </svg>
+  );
+}
+
 /** Utility: expand/collapse arrow */
 export function ChevronDownIcon({ className }: IconProps) {
   return (
