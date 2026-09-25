@@ -16,10 +16,10 @@ export function CustomCakeCta() {
     : "#visit";
 
   return (
-    <section id="custom-cakes" className="bg-espresso px-6 py-20 sm:px-12">
+    <section id="custom-cakes" className="bg-night-drift px-6 py-20 sm:px-12">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 text-center">
         <RevealOnScroll>
-          <p className="text-xs uppercase tracking-[0.3em] text-amber">{customCakeCta.eyebrow}</p>
+          <p className="mx-auto w-fit text-xs uppercase tracking-[0.3em] text-gradient-light">{customCakeCta.eyebrow}</p>
           <h2 className="mt-3 font-display text-3xl text-linen sm:text-4xl">{customCakeCta.heading}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-espresso-dim sm:text-base">{customCakeCta.body}</p>
         </RevealOnScroll>
@@ -41,7 +41,7 @@ export function CustomCakeCta() {
             href={whatsappHref}
             target={business.whatsappE164 ? "_blank" : undefined}
             rel={business.whatsappE164 ? "noreferrer" : undefined}
-            className="inline-block rounded-full bg-amber px-7 py-3.5 text-sm font-semibold text-espresso transition-colors hover:bg-amber-deep"
+            className="btn-sun inline-block rounded-full px-7 py-3.5 text-sm font-semibold"
           >
             {customCakeCta.ctaLabel}
           </a>

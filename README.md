@@ -23,14 +23,14 @@ npm run lint
 
 Design tokens live in [`app/globals.css`](app/globals.css) (Tailwind v4's CSS-native `@theme`, no separate config file): a warm linen/ivory palette (`--color-linen`, `--color-linen-deep`, `--color-ivory`), ink text tones (`--color-ink`, `--color-ink-dim`, `--color-ink-faint`), an amber accent (`--color-amber`, `--color-amber-deep`), and a dark espresso tone used for the footer/draft badge. Display type is Fraunces (serif), body type is Work Sans — both loaded via `next/font` in `app/layout.tsx`.
 
-Every section renders real semantic HTML (headings, menu text, address, hours) with no render-tier branching. The only motion is `components/ui/RevealOnScroll.tsx` (an opacity/translate fade on viewport entry) and a slow photo crossfade in the hero — both skip straight to their final state under `prefers-reduced-motion`.
+Every section renders real semantic HTML (headings, menu text, address, hours) with no render-tier branching. The only motion is `components/ui/RevealOnScroll.tsx` (an opacity/translate fade on viewport entry), a slow photo crossfade in the hero, and the looping banner video (`components/visual/VideoBanner.tsx`, file set by `hero.bannerVideo`) — all skip straight to their final state (the video stays paused on its first frame) under `prefers-reduced-motion`.
 
 ## Before launch — owner checklist
 
-- [ ] Real phone number (`business.phoneDisplay` / `phoneE164`)
+- [ ] Confirm phone numbers (`business.phones`) — both were supplied with 11 digits, Indian mobiles have 10
 - [ ] Real WhatsApp number (`business.whatsappE164`)
 - [ ] Business hours (`business.hours`)
-- [ ] Exact Facebook page URL (`business.facebookUrl`)
+- [ ] Confirm the Facebook URL (`business.facebookUrl`) opens the page — it has no trailing numeric ID
 - [ ] Confirm Instagram URL (`business.instagramUrl`) still matches
 - [ ] Exact Google Business Profile pin — replace the approximate town-level `business.geo` coordinates
 - [ ] Any real stats to show (years open, items baked/day) — add to the `stats` array, or leave empty to keep that strip hidden

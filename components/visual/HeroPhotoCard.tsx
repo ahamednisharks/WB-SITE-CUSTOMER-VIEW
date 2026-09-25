@@ -31,7 +31,7 @@ export function HeroPhotoCard() {
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-80"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,_rgba(201,138,61,0.16)_0%,_transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,_rgba(247,201,92,0.3)_0%,_transparent_55%)]" />
 
         {FRAMES.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer

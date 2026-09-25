@@ -13,6 +13,7 @@ export function buildLocalBusinessSchema() {
     name: business.name,
     description: seo.description,
     url: seo.siteUrl,
+    logo: new URL(business.logo, seo.siteUrl).toString(),
     address: {
       "@type": "PostalAddress",
       streetAddress: business.addressLine,
@@ -28,8 +29,8 @@ export function buildLocalBusinessSchema() {
     sameAs: [business.instagramUrl, business.facebookUrl].filter(Boolean),
   };
 
-  if (business.phoneE164) {
-    schema.telephone = business.phoneE164;
+  if (business.phones.length > 0) {
+    schema.telephone = business.phones.map((phone) => phone.e164);
   }
 
   if (business.hours.length > 0) {

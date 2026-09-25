@@ -13,7 +13,7 @@ const NAV_LINKS = [
 
 function UtilityBar() {
   return (
-    <div className="hidden border-b border-ink-faint/60 bg-espresso sm:block">
+    <div className="hidden border-b border-ink-faint/60 bg-night sm:block">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-2 text-xs text-espresso-dim">
         <span className="inline-flex items-center gap-1.5">
           <PinIcon className="h-3.5 w-3.5" />
@@ -21,17 +21,16 @@ function UtilityBar() {
         </span>
 
         <div className="flex items-center gap-5">
-          {business.phoneE164 ? (
-            <a href={`tel:${business.phoneE164}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-amber">
+          {business.phones.map((phone) => (
+            <a
+              key={phone.e164}
+              href={`tel:${phone.e164}`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-amber"
+            >
               <PhoneIcon className="h-3.5 w-3.5" />
-              {business.phoneDisplay}
+              {phone.display}
             </a>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 opacity-70">
-              <PhoneIcon className="h-3.5 w-3.5" />
-              {business.phoneDisplay}
-            </span>
-          )}
+          ))}
           <a
             href={business.instagramUrl}
             target="_blank"
@@ -66,7 +65,9 @@ export function SiteHeader() {
       <UtilityBar />
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="font-display text-lg tracking-wide text-ink">
+        <a href="#top" className="flex items-center gap-3 font-display text-lg tracking-wide text-ink">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
+          <img src={business.logo} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
           {business.name}
         </a>
 
@@ -80,11 +81,13 @@ export function SiteHeader() {
 
         <a
           href="#visit"
-          className="rounded-full bg-ink px-4 py-2 text-xs font-medium tracking-wide text-linen transition-colors hover:bg-amber-deep sm:text-sm"
+          className="btn-sun rounded-full px-4 py-2 text-xs font-semibold tracking-wide sm:text-sm"
         >
           Order on WhatsApp
         </a>
       </div>
+
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-sun opacity-70" />
     </header>
   );
 }

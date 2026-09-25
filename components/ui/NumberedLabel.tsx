@@ -8,7 +8,7 @@ export function NumberedLabel({ number, className = "" }: NumberedLabelProps) {
   return (
     <span
       aria-hidden="true"
-      className={`font-display text-sm tracking-[0.3em] text-amber ${className}`}
+      className={`font-display text-sm tracking-[0.3em] text-gradient ${className}`}
     >
       {number}
     </span>

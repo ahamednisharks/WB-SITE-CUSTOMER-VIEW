@@ -4,20 +4,24 @@ import { hero } from "@/content/site-content";
 
 export function Act1Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-6 pb-20 pt-14 sm:px-12 sm:pb-28 sm:pt-20">
+    <section className="relative isolate overflow-hidden bg-hero px-6 pb-20 pt-14 sm:px-12 sm:pb-28 sm:pt-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[34rem] w-[34rem] animate-float rounded-full bg-amber/10 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-8 -z-10 h-[34rem] w-[34rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgba(247,201,92,0.4),rgba(238,106,85,0.14)_55%,transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-48 bottom-4 -z-10 h-[28rem] w-[28rem] animate-float rounded-full bg-[radial-gradient(circle,rgba(194,37,95,0.14),transparent_65%)] [animation-delay:-4s]"
       />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="max-w-xl">
           <RevealOnMount>
-            <p className="text-xs uppercase tracking-[0.3em] text-amber">{hero.eyebrow}</p>
+            <p className="w-fit text-xs uppercase tracking-[0.3em] text-gradient">{hero.eyebrow}</p>
 
             <h1 className="mt-5 font-display text-4xl leading-[1.08] text-ink sm:text-5xl md:text-6xl">
-              {hero.headline.map((line) => (
-                <span key={line} className="block">
+              {hero.headline.map((line, i) => (
+                <span key={line} className={`block ${i === hero.headline.length - 1 ? "w-fit pb-1 text-gradient" : ""}`}>
                   {line}
                 </span>
               ))}
@@ -33,13 +37,13 @@ export function Act1Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href={hero.primaryCta.href}
-                className="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-linen transition-[transform,background-color] duration-300 hover:scale-[1.03] hover:bg-amber-deep"
+                className="btn-sun rounded-full px-7 py-3.5 text-sm font-semibold"
               >
                 {hero.primaryCta.label}
               </a>
               <a
                 href={hero.secondaryCta.href}
-                className="rounded-full border border-ink-faint px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-amber hover:text-amber-deep"
+                className="rounded-full border border-ink-faint px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-clay/40 hover:bg-clay/5 hover:text-clay"
               >
                 {hero.secondaryCta.label}
               </a>

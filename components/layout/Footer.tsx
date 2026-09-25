@@ -9,15 +9,17 @@ const QUICK_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-espresso px-6 py-14 sm:px-12">
+    <footer className="bg-night px-6 py-14 sm:px-12">
       <div className="mx-auto grid max-w-5xl gap-10 border-t border-linen/10 pt-10 sm:grid-cols-4">
         <div className="sm:col-span-1">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
+          <img src={business.logo} alt="" width={72} height={72} className="mb-3 h-[72px] w-[72px] rounded-full object-cover" />
           <p className="font-display text-xl text-linen">{business.name}</p>
           <p className="mt-2 max-w-sm text-sm text-espresso-dim">{footer.positioning}</p>
         </div>
 
         <div>
-          <p className="text-xs uppercase tracking-wide text-amber">Quick Links</p>
+          <p className="w-fit text-xs uppercase tracking-wide text-gradient-light">Quick Links</p>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-espresso-dim">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
@@ -30,24 +32,22 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="text-xs uppercase tracking-wide text-amber">Contact</p>
+          <p className="w-fit text-xs uppercase tracking-wide text-gradient-light">Contact</p>
           <div className="mt-3 flex flex-col gap-2 text-sm text-espresso-dim">
             <span>{business.addressLine}</span>
             <span>
               {business.locality}, {business.region}
             </span>
-            {business.phoneE164 ? (
-              <a href={`tel:${business.phoneE164}`} className="transition-colors hover:text-amber">
-                {business.phoneDisplay}
+            {business.phones.map((phone) => (
+              <a key={phone.e164} href={`tel:${phone.e164}`} className="transition-colors hover:text-amber">
+                {phone.display}
               </a>
-            ) : (
-              <span className="opacity-70">{business.phoneDisplay} (placeholder)</span>
-            )}
+            ))}
           </div>
         </div>
 
         <div>
-          <p className="text-xs uppercase tracking-wide text-amber">Follow Us</p>
+          <p className="w-fit text-xs uppercase tracking-wide text-gradient-light">Follow Us</p>
           <div className="mt-3 flex flex-col gap-2 text-sm text-espresso-dim">
             <a href={business.instagramUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-amber">
               Instagram

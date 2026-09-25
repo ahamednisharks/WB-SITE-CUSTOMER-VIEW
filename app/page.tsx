@@ -8,10 +8,12 @@ import { InstagramCta } from "@/components/acts/InstagramCta";
 import { MenuHighlights } from "@/components/acts/MenuHighlights";
 import { Footer } from "@/components/layout/Footer";
 import { PhotoBand } from "@/components/visual/PhotoBand";
+import { VideoBanner } from "@/components/visual/VideoBanner";
 
 export default function Home() {
   return (
     <main>
+      <VideoBanner />
       <Act1Hero />
       <FeatureStrip />
       <Act2Showcase />

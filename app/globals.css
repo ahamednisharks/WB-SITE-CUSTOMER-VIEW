@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --color-linen: #f4ecd8;
-  --color-linen-deep: #eadfc2;
-  --color-ivory: #fffcf5;
+  /* Palette drawn from the logo: gold lettering, raspberry "O", espresso black. */
+  --color-linen: #fbf3e4;
+  --color-linen-deep: #f7e4d2;
+  --color-ivory: #fffdf8;
   --color-ink: #2a1a10;
-  --color-ink-dim: rgba(42, 26, 16, 0.66);
+  --color-ink-dim: rgba(42, 26, 16, 0.68);
   --color-ink-faint: rgba(42, 26, 16, 0.14);
-  --color-amber: #c98a3d;
-  --color-amber-deep: #a8702c;
-  --color-clay: #a15a3f;
+  --color-amber: #d98a24;
+  --color-amber-deep: #b0611c;
+  --color-clay: #c2255f;
   --color-espresso: #1e1108;
-  --color-espresso-dim: rgba(244, 236, 216, 0.7);
+  --color-espresso-dim: rgba(251, 243, 228, 0.72);
+
+  /* Gradients */
+  --gradient-sun: linear-gradient(115deg, #f7c95c 0%, #f29a3d 48%, #ee6a55 100%);
+  --gradient-text: linear-gradient(100deg, #a3510d 0%, #b81f57 100%);
+  --gradient-night: linear-gradient(135deg, #1e1108 0%, #3a1226 55%, #5a1a3a 100%);
+  --gradient-cream: linear-gradient(180deg, #fbf3e4 0%, #fae7d8 100%);
+  --gradient-blush: linear-gradient(160deg, #f8e6d3 0%, #f7d8d8 100%);
 
   --font-display: var(--font-playfair);
   --font-body: var(--font-work-sans);
@@ -33,6 +41,7 @@
   --font-body: var(--font-body);
   --animate-float: float 9s ease-in-out infinite;
   --animate-slow-zoom: slow-zoom 18s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 3s ease-out infinite;
 }
 
 @keyframes float {
@@ -52,6 +61,90 @@
   }
   50% {
     transform: scale(1.06);
+  }
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 15px 30px -10px rgba(42, 26, 16, 0.5), 0 0 0 0 rgba(242, 154, 61, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 15px 30px -10px rgba(42, 26, 16, 0.5), 0 0 0 16px rgba(242, 154, 61, 0);
+  }
+}
+
+/* Gradient surfaces */
+@utility bg-sun {
+  background-image: var(--gradient-sun);
+}
+
+@utility bg-night {
+  background-image: var(--gradient-night);
+}
+
+/* Same as bg-night, but the gradient drifts very slowly. */
+@utility bg-night-drift {
+  background-image: var(--gradient-night);
+  background-size: 180% 180%;
+  animation: gradient-drift 22s ease-in-out infinite;
+}
+
+@utility bg-cream {
+  background-image: var(--gradient-cream);
+}
+
+@utility bg-blush {
+  background-image: var(--gradient-blush);
+}
+
+@utility bg-hero {
+  background-image:
+    radial-gradient(48rem 26rem at 90% 24%, rgba(247, 201, 92, 0.3), transparent 65%),
+    radial-gradient(40rem 24rem at -4% 78%, rgba(238, 106, 85, 0.13), transparent 65%),
+    linear-gradient(180deg, #fdf5e6 0%, #fbf3e4 100%);
+}
+
+/* Gradient text — the dark-ended one for light backgrounds, the bright one for dark. */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-light {
+  background-image: var(--gradient-sun);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary button: sunset gradient that slides and lifts slightly on hover. */
+@utility btn-sun {
+  background-image: var(--gradient-sun);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: var(--color-espresso);
+  transition:
+    background-position 500ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+
+  &:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -14px rgba(238, 106, 85, 0.7);
   }
 }
 

@@ -5,10 +5,11 @@
  * ============================================================
  * BEFORE LAUNCH — fields the owner must confirm or supply:
  * ============================================================
- *  1. business.phoneDisplay / business.phoneE164   (currently placeholder)
+ *  1. business.phones                                (both numbers are 11 digits
+ *     as supplied — confirm the correct 10-digit numbers)
  *  2. business.whatsappE164                          (currently placeholder)
  *  3. business.hours                                 (currently placeholder)
- *  4. business.facebookUrl                           (confirm exact URL)
+ *  4. business.facebookUrl                           (confirm the link opens the page)
  *  5. business.instagramUrl                          (confirm exact URL)
  *  6. business.geo                                   (town-level approximate —
  *     replace with the exact Google Maps pin for the shop)
@@ -28,18 +29,22 @@
 
 export const business = {
   name: "The Wonder Bakery",
+  logo: "/images/WB-logo.jpg",
   positioning: "Cakes, sweets & the daily cup — baked in Kadayanallur.",
-  addressLine: "Parasurama Purum, opposite Aysha Clinic",
+  addressLine: "Main Bazaar Road, Opp. Aysha Clinic, Parasurama Puram",
   locality: "Kadayanallur",
   region: "Tamil Nadu",
   postalCode: "",
   country: "IN",
   countryName: "India",
 
-  // PLACEHOLDER — replace before launch. Kept obviously fake so it can't be
-  // mistaken for a working number.
-  phoneDisplay: "+91 00000 00000",
-  phoneE164: "",
+  // Owner-supplied numbers, entered exactly as given. NOTE: both have 11
+  // digits, but Indian mobile numbers are 10 — confirm with the owner before
+  // launch, or the tel: links will not connect.
+  phones: [
+    { display: "74181917116", e164: "+9174181917116" },
+    { display: "83434646461", e164: "+9183434646461" },
+  ],
 
   // PLACEHOLDER — replace before launch.
   whatsappE164: "",
@@ -51,8 +56,9 @@ export const business = {
   instagramHandle: "@the_wonder_bakery",
   instagramUrl: "https://www.instagram.com/the_wonder_bakery/",
 
-  // PLACEHOLDER — confirm exact Facebook page URL with the owner.
-  facebookUrl: "",
+  // Owner-supplied. Facebook "people" URLs normally end in a numeric page ID
+  // (…/The-Wonder-Bakery-Kadayanallur/<id>/) — confirm this opens the page.
+  facebookUrl: "https://www.facebook.com/people/The-Wonder-Bakery-Kadayanallur/",
 
   // Town-level approximate coordinates for Kadayanallur, Tamil Nadu — NOT the
   // exact shop location. Replace with the precise pin from Google Business
@@ -68,11 +74,12 @@ export const seo = {
   siteUrl: "https://thewonderbakery.example", // PLACEHOLDER — set real domain before launch
   title: "The Wonder Bakery — Kadayanallur",
   description:
-    "Cakes, sweets, kaaram, tea, coffee, ice cream & shawarma from The Wonder Bakery in Kadayanallur, Tamil Nadu. Order for pickup or stop by Parasurama Purum, opposite Aysha Clinic.",
+    "Cakes, sweets, kaaram, tea, coffee, ice cream & shawarma from The Wonder Bakery in Kadayanallur, Tamil Nadu. Order for pickup or stop by Main Bazaar Road, opposite Aysha Clinic, Parasurama Puram.",
   ogImageAlt: "The Wonder Bakery — Kadayanallur",
 } as const;
 
 export const hero = {
+  bannerVideo: "/images/WB_Video_1.mp4",
   eyebrow: "The Wonder Bakery · Kadayanallur",
   // DRAFT — pending owner approval
   headline: ["Baked the way", "Kadayanallur remembers it."],

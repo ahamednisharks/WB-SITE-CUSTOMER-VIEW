@@ -10,7 +10,7 @@ export function MenuHighlights() {
     <section className="px-6 py-16 sm:px-12">
       <div className="mx-auto max-w-4xl text-center">
         <RevealOnScroll>
-          <p className="text-xs uppercase tracking-[0.3em] text-amber">A few favourites</p>
+          <p className="mx-auto w-fit text-xs uppercase tracking-[0.3em] text-gradient">A few favourites</p>
           <h2 className="mt-3 font-display text-2xl text-ink sm:text-3xl">If you don&apos;t know where to start</h2>
         </RevealOnScroll>
 
@@ -20,7 +20,7 @@ export function MenuHighlights() {
             return (
               <span
                 key={pick.id}
-                className="rounded-full border border-ink-faint bg-ivory px-4 py-1.5 font-display text-sm text-ink"
+                className="rounded-full border border-ink-faint bg-gradient-to-br from-ivory to-linen-deep px-4 py-1.5 font-display text-sm text-ink"
               >
                 {pick.name}
                 {price && <span className="ml-1.5 text-ink-dim">{price}</span>}
@@ -35,7 +35,7 @@ export function MenuHighlights() {
               href={`https://wa.me/${business.whatsappE164}?text=${encodeURIComponent(business.whatsappMessage)}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-block rounded-full bg-ink px-7 py-3 text-sm font-semibold text-linen transition-colors hover:bg-amber-deep"
+              className="btn-sun inline-block rounded-full px-7 py-3 text-sm font-semibold"
             >
               Order on WhatsApp
             </a>
