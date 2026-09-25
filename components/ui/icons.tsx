@@ -11,6 +11,15 @@ const base = {
   strokeLinejoin: "round" as const,
 };
 
+/** Utility: expand/collapse arrow */
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 /** Category: Cakes */
 export function CakeIcon({ className }: IconProps) {
   return (

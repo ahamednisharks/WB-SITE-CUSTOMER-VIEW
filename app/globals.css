@@ -42,6 +42,39 @@
   --animate-float: float 9s ease-in-out infinite;
   --animate-slow-zoom: slow-zoom 18s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 3s ease-out infinite;
+  --animate-shine: shine 1.1s ease-out;
+  --animate-wiggle: wiggle 0.7s ease-in-out;
+}
+
+/* A soft highlight that sweeps once across an element (menu category rows). */
+@keyframes shine {
+  0% {
+    translate: -120% 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    translate: 480% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -12deg;
+  }
+  45% {
+    rotate: 9deg;
+  }
+  70% {
+    rotate: -5deg;
+  }
 }
 
 @keyframes float {
