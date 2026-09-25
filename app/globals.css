@@ -49,6 +49,15 @@
   --animate-twinkle: twinkle 3.6s ease-in-out infinite;
   --animate-bob: bob 4s ease-in-out infinite;
   --animate-spin-slow: spin 30s linear infinite;
+  --animate-intro-aura: intro-aura 0.6s ease-out both;
+  --animate-intro-logo: intro-logo 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  --animate-intro-ring: intro-ring 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+  --animate-intro-shine: intro-shine 0.9s ease-in-out 1s both;
+  --animate-intro-tagline: intro-tagline 0.7s ease-out 0.95s both;
+  --animate-intro-stage-out: intro-stage-out 0.4s ease-in 1.85s both;
+  --animate-intro-door-up: intro-door-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
+  --animate-intro-door-down: intro-door-down 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
+  --animate-intro-root: intro-root 2.75s linear forwards;
 }
 
 @keyframes bob {
@@ -58,6 +67,93 @@
   }
   50% {
     translate: 0 -8px;
+  }
+}
+
+/* Intro splash (components/layout/IntroSplash.tsx) — a single CSS timeline of ~2.75s:
+   glow + logo + ring + tagline come in (0–1.6s), the logo lifts away (1.85s), then
+   the two "doors" part to reveal the page (2.0–2.75s). The big surfaces only animate
+   transform/opacity so it stays smooth on low-end phones. If you change a delay or
+   duration in the `--animate-intro-*` tokens above, keep REMOVE_AFTER_MS in sync. */
+@keyframes intro-aura {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+/* The ring is a <circle pathLength="1">, so 1 = the whole circumference. */
+@keyframes intro-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A light band crosses the logo once (see `mix-blend-mode` on the band: only the gold lettering lights up). */
+@keyframes intro-shine {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 320% 0;
+  }
+}
+
+@keyframes intro-tagline {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes intro-stage-out {
+  to {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
+@keyframes intro-door-up {
+  to {
+    translate: 0 -101%;
+  }
+}
+
+@keyframes intro-door-down {
+  to {
+    translate: 0 101%;
+  }
+}
+
+/* Once the timeline is over the overlay stops existing for pointer/keyboard purposes,
+   even if the script that removes it from the DOM never runs. */
+@keyframes intro-root {
+  to {
+    visibility: hidden;
   }
 }
 

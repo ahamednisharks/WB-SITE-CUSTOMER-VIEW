@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Work_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { IntroSplash } from "@/components/layout/IntroSplash";
 import { OfferBanner } from "@/components/layout/OfferBanner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DraftBadge } from "@/components/layout/DraftBadge";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${playfair.variable} ${workSans.variable} h-full antialiased`}>
       <body className="min-h-full bg-linen text-ink">
+        <IntroSplash />
         <Script
           id="local-business-schema"
           type="application/ld+json"
