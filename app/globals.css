@@ -44,6 +44,68 @@
   --animate-pulse-ring: pulse-ring 3s ease-out infinite;
   --animate-shine: shine 1.1s ease-out;
   --animate-wiggle: wiggle 0.7s ease-in-out;
+  --animate-bar-shine: bar-shine 7s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 3.2s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.6s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Lets the gradient border's angle be animated (see `border-spin`). */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Offer banner: a light streak crosses the bar, then rests for most of the cycle. */
+@keyframes bar-shine {
+  0% {
+    translate: -140% 0;
+  }
+  32%,
+  100% {
+    translate: 620% 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(247, 201, 92, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(247, 201, 92, 0.55));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.18;
+    rotate: 18deg;
+  }
 }
 
 /* A soft highlight that sweeps once across an element (menu category rows). */
@@ -163,6 +225,12 @@
   color: transparent;
 }
 
+/* Gradient that travels around the edge of an element — put it on a wrapper with a little padding. */
+@utility border-spin {
+  background-image: conic-gradient(from var(--angle, 0deg), #f7c95c, #ee6a55, #c2255f, #f7c95c);
+  animation: spin-angle 7s linear infinite;
+}
+
 /* Primary button: sunset gradient that slides and lifts slightly on hover. */
 @utility btn-sun {
   background-image: var(--gradient-sun);
@@ -198,8 +266,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-amber);
-  color: var(--color-ivory);
+  background: #f7c95c;
+  color: var(--color-espresso);
 }
 
 /* Layered so Tailwind utilities (also layered) can still win the cascade —
@@ -216,6 +284,9 @@ body {
   .font-display {
     font-family: var(--font-display), Georgia, serif;
     font-weight: 600;
+    /* Playfair's default digits are old-style (they bob up and down: "₹650" reads
+       unevenly), so use the full-height lining figures. */
+    font-variant-numeric: lining-nums;
   }
 }
 

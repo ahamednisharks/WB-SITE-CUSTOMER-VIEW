@@ -90,6 +90,21 @@ export const hero = {
   secondaryCta: { label: "Order on WhatsApp", href: "#visit" },
 } as const;
 
+// Owner-supplied offer, shown as the banner at the very top of the page and as
+// the animated offer card below the hero. Keep `categoryId` pointing at the
+// menu category the offer applies to, and `days` in step with `schedule`.
+export const offer = {
+  badge: "Weekend Offer",
+  item: "Shawarma",
+  price: "₹20",
+  schedule: "Every Saturday & Sunday",
+  scheduleShort: "Sat & Sun",
+  days: ["Sat", "Sun"],
+  condition: "Only for our Instagram followers",
+  ctaLabel: "Follow",
+  categoryId: "shawarma",
+} as const;
+
 export type MenuItem = {
   id: string;
   name: string;

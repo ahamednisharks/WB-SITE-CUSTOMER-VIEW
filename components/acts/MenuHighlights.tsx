@@ -23,7 +23,7 @@ export function MenuHighlights() {
                 className="rounded-full border border-ink-faint bg-gradient-to-br from-ivory to-linen-deep px-4 py-1.5 font-display text-sm text-ink"
               >
                 {pick.name}
-                {price && <span className="ml-1.5 text-ink-dim">{price}</span>}
+                {price && <span className="ml-2 font-body text-xs font-semibold text-clay">{price}</span>}
               </span>
             );
           })}

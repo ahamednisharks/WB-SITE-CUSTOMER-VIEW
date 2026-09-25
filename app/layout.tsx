@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Work_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { OfferBanner } from "@/components/layout/OfferBanner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DraftBadge } from "@/components/layout/DraftBadge";
 import { WhatsAppFloatButton } from "@/components/ui/WhatsAppFloatButton";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
+        <OfferBanner />
         <SiteHeader />
         {children}
         <WhatsAppFloatButton />

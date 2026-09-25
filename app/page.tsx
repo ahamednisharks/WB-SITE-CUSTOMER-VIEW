@@ -6,6 +6,7 @@ import { CustomCakeCta } from "@/components/acts/CustomCakeCta";
 import { FeatureStrip } from "@/components/acts/FeatureStrip";
 import { InstagramCta } from "@/components/acts/InstagramCta";
 import { MenuHighlights } from "@/components/acts/MenuHighlights";
+import { OfferCard } from "@/components/acts/OfferCard";
 import { Footer } from "@/components/layout/Footer";
 import { PhotoBand } from "@/components/visual/PhotoBand";
 import { VideoBanner } from "@/components/visual/VideoBanner";
@@ -15,6 +16,7 @@ export default function Home() {
     <main>
       <VideoBanner />
       <Act1Hero />
+      <OfferCard />
       <FeatureStrip />
       <Act2Showcase />
       <MenuHighlights />

@@ -26,7 +26,7 @@ export function VideoBanner() {
   }, []);
 
   return (
-    <section id="top" aria-hidden="true" className="relative h-[42vh] min-h-[220px] overflow-hidden bg-espresso sm:h-[60vh]">
+    <section aria-hidden="true" className="relative h-[42vh] min-h-[220px] overflow-hidden bg-espresso sm:h-[60vh]">
       <video
         ref={videoRef}
         src={hero.bannerVideo}

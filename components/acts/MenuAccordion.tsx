@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { CakeIcon, ChevronDownIcon, CupIcon, IceCreamIcon, SnackIcon, WrapIcon } from "@/components/ui/icons";
-import { showcaseItems, type ShowcaseItem } from "@/content/site-content";
+import { offer, showcaseItems, type ShowcaseItem } from "@/content/site-content";
 
 const ICONS: Record<ShowcaseItem["icon"], typeof CakeIcon> = {
   cake: CakeIcon,
@@ -24,6 +24,14 @@ const ACCENTS: Record<string, { from: string; to: string }> = {
   shawarma: { from: "#f7b05c", to: "#ee6a55" },
 };
 const DEFAULT_ACCENT = { from: "#f7c95c", to: "#ee6a55" };
+
+/** Mixes a #rrggbb colour into the page's ivory: amount 1 = the colour itself, 0 = plain ivory. */
+function tint(hex: string, amount: number) {
+  const ivory = [255, 253, 248];
+  const n = parseInt(hex.slice(1), 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return `rgb(${rgb.map((c, i) => Math.round(c * amount + ivory[i] * (1 - amount))).join(" ")})`;
+}
 
 const PREVIEW_COUNT = 3;
 
@@ -49,6 +57,10 @@ export function MenuAccordion() {
         const accentStyle = {
           "--accent": `linear-gradient(135deg, ${accent.from}, ${accent.to})`,
           "--glow": `${accent.to}66`,
+          // item-card fill, the open category's background, and the faint wash on a closed one
+          "--soft": `linear-gradient(150deg, ${tint(accent.from, 0.62)}, ${tint(accent.to, 0.62)})`,
+          "--wash": `linear-gradient(160deg, ${tint(accent.from, 0.3)}, ${tint(accent.to, 0.22)})`,
+          "--wash-soft": `linear-gradient(100deg, ${tint(accent.from, 0)} 55%, ${tint(accent.to, 0.2)})`,
         } as CSSProperties;
 
         const heading = (
@@ -95,11 +107,15 @@ export function MenuAccordion() {
                 }`}
               />
 
-              <div
-                className={`relative overflow-hidden rounded-[calc(1.5rem-1px)] transition-colors duration-500 ${
-                  open ? "bg-gradient-to-br from-ivory via-ivory to-linen" : "bg-ivory"
-                }`}
-              >
+              <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-[image:var(--wash-soft)]">
+                {/* fades in over the faint closed-state wash when the category opens */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-[image:var(--wash)] transition-opacity duration-700 ${
+                    open ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+
                 {expandable ? (
                   <h3 className="relative">
                     <button
@@ -164,9 +180,15 @@ export function MenuAccordion() {
                 ) : (
                   <h3 className="relative flex items-center gap-4 p-5 sm:gap-5 sm:p-6">
                     {heading}
-                    <span className="shrink-0 rounded-full border border-ink-faint px-3 py-1 font-body text-xs font-normal text-ink-dim">
-                      Coming soon
-                    </span>
+                    {category.id === offer.categoryId ? (
+                      <span className="shrink-0 rounded-full bg-[image:var(--accent)] px-3 py-1 font-body text-xs font-semibold text-espresso shadow-md">
+                        {offer.scheduleShort} · {offer.price}
+                      </span>
+                    ) : (
+                      <span className="shrink-0 rounded-full border border-ink-faint px-3 py-1 font-body text-xs font-normal text-ink-dim">
+                        Coming soon
+                      </span>
+                    )}
                   </h3>
                 )}
 
@@ -191,19 +213,26 @@ export function MenuAccordion() {
                             }`}
                             style={{ transitionDelay: open ? `${120 + i * 45}ms` : "0ms" }}
                           >
-                            <div className="group/item relative h-full overflow-hidden rounded-2xl border border-ink-faint bg-ivory shadow-[0_20px_40px_-30px_rgba(42,26,16,0.3)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_28px_48px_-26px_var(--glow)]">
+                            {/* gradient card; the slow background shift on hover is the only motion here besides the lift */}
+                            <div className="group/item relative h-full overflow-hidden rounded-2xl border border-white/70 bg-[image:var(--soft)] bg-[length:220%_220%] bg-[position:0%_0%] shadow-[0_22px_40px_-26px_var(--glow)] transition-[translate,box-shadow,background-position] duration-700 hover:-translate-y-1.5 hover:bg-[position:100%_100%] hover:shadow-[0_32px_52px_-24px_var(--glow)]">
                               <div className="relative">
+                                {/* soft spotlight behind the product */}
+                                <div
+                                  aria-hidden="true"
+                                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.85),transparent_68%)]"
+                                />
                                 {item.image ? (
+                                  // mix-blend-multiply lets each photo's white/grey backdrop take on the card's gradient
                                   // eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer
                                   <img
                                     src={item.image}
                                     alt={item.name}
                                     loading="lazy"
-                                    className="aspect-square w-full object-cover transition-transform duration-500 group-hover/item:scale-105"
+                                    className="relative aspect-square w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover/item:scale-105"
                                   />
                                 ) : (
-                                  <div className="flex aspect-square items-center justify-center bg-[image:var(--accent)] opacity-40">
-                                    <Icon className="h-10 w-10 text-espresso" />
+                                  <div className="relative flex aspect-square items-center justify-center">
+                                    <Icon className="h-12 w-12 text-espresso/45" />
                                   </div>
                                 )}
                                 {item.price && (
@@ -212,7 +241,7 @@ export function MenuAccordion() {
                                   </span>
                                 )}
                               </div>
-                              <p className="p-3.5 font-display text-base text-ink">{item.name}</p>
+                              <p className="relative bg-white/45 p-3.5 font-display text-base text-ink">{item.name}</p>
                               <span
                                 aria-hidden="true"
                                 className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[image:var(--accent)] transition-transform duration-500 group-hover/item:scale-x-100"
