@@ -11,9 +11,9 @@
  *  3. business.hours                                 (currently placeholder)
  *  4. business.facebookUrl                           (confirm the link opens the page)
  *  5. business.instagramUrl                          (confirm exact URL)
- *  6. business.geo                                   (town-level approximate —
- *     replace with the exact Google Maps pin for the shop)
- *  7. stats                                          (empty — add only real,
+ *  6. business.geo / business.googleMaps             (DONE — exact pin from the
+ *     shop's Google Maps listing)
+ *  7. stats                                         (empty — add only real,
  *     verifiable numbers; leave empty to keep the stats strip hidden)
  *  8. hero.headline / hero.subhead                   (draft copy for approval)
  *  9. seo.siteUrl                                    (placeholder domain —
@@ -34,7 +34,7 @@ export const business = {
   addressLine: "Main Bazaar Road, Opp. Aysha Clinic, Parasurama Puram",
   locality: "Kadayanallur",
   region: "Tamil Nadu",
-  postalCode: "",
+  postalCode: "627751",
   country: "IN",
   countryName: "India",
 
@@ -60,13 +60,19 @@ export const business = {
   // (…/The-Wonder-Bakery-Kadayanallur/<id>/) — confirm this opens the page.
   facebookUrl: "https://www.facebook.com/people/The-Wonder-Bakery-Kadayanallur/",
 
-  // Town-level approximate coordinates for Kadayanallur, Tamil Nadu — NOT the
-  // exact shop location. Replace with the precise pin from Google Business
-  // Profile / "What's here" before launch.
+  // Exact shop location, from the owner's Google Maps link.
   geo: {
-    lat: 9.073,
-    lng: 77.283,
-    approximate: true,
+    lat: 9.0813794,
+    lng: 77.350962,
+  },
+
+  // The shop's Google Maps listing. `featureId` is Google's ID for the listing
+  // (it pins and labels the shop in the embedded map); the cid in `listingUrl`
+  // is the same ID in decimal and opens the listing with reviews and photos.
+  googleMaps: {
+    featureId: "0x3b0685d343438c3f:0xd0278b36430d88a4",
+    listingUrl: "https://maps.google.com/?cid=14999110149150181540",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=9.0813794,77.350962",
   },
 } as const;
 
@@ -218,6 +224,13 @@ export const favouritesVideo = {
   src: "/images/WB-cookies.mp4",
   poster: "/images/WB-cookies-poster.jpg",
   caption: "Fresh from the oven",
+} as const;
+
+// Owner-supplied "making of" clip that plays behind the four feature highlights
+// (Fresh Ingredients, Wide Variety, …). The poster is a still frame from it.
+export const featureVideo = {
+  src: "/images/MakingVideo.mp4",
+  poster: "/images/MakingVideo-poster.jpg",
 } as const;
 
 // Hand-picked, not sales-ranked — do not add prices, ratings, or "bestseller"

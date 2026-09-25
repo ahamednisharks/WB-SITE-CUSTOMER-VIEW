@@ -36,7 +36,7 @@ export function Footer() {
           <div className="mt-3 flex flex-col gap-2 text-sm text-espresso-dim">
             <span>{business.addressLine}</span>
             <span>
-              {business.locality}, {business.region}
+              {business.locality}, {business.region} {business.postalCode}
             </span>
             {business.phones.map((phone) => (
               <a key={phone.e164} href={`tel:${phone.e164}`} className="transition-colors hover:text-amber">

@@ -32,7 +32,7 @@ Every section renders real semantic HTML (headings, menu text, address, hours) w
 - [ ] Business hours (`business.hours`)
 - [ ] Confirm the Facebook URL (`business.facebookUrl`) opens the page — it has no trailing numeric ID
 - [ ] Confirm Instagram URL (`business.instagramUrl`) still matches
-- [ ] Exact Google Business Profile pin — replace the approximate town-level `business.geo` coordinates
+- [x] Exact Google Maps pin — set in `business.geo` / `business.googleMaps` from the shop's listing
 - [ ] Any real stats to show (years open, items baked/day) — add to the `stats` array, or leave empty to keep that strip hidden
 - [ ] Sign off on the hero headline/subhead and menu-highlight copy (all marked draft)
 - [ ] Set `seo.siteUrl` to the real production domain

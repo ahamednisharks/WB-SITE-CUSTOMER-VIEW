@@ -1,4 +1,5 @@
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { PinIcon } from "@/components/ui/icons";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { business, stats } from "@/content/site-content";
 
@@ -19,11 +20,16 @@ function StatsStrip() {
   );
 }
 
+/**
+ * Google's key-free "Share → Embed a map" format, pointed at the shop's own
+ * listing: the pin sits on the exact spot, labelled with the shop's name, with
+ * the address card and rating shown on top.
+ */
 function mapEmbedSrc() {
-  const query = [business.addressLine, business.locality, business.region, business.countryName]
-    .filter(Boolean)
-    .join(", ");
-  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+  const { lat, lng } = business.geo;
+  const place = encodeURIComponent(business.googleMaps.featureId);
+  const name = encodeURIComponent(business.name);
+  return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1962!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${place}!2s${name}!5e0!3m2!1sen!2sin!5m2!1sen!2sin`;
 }
 
 export function Act4Visit() {
@@ -50,8 +56,8 @@ export function Act4Visit() {
         </RevealOnScroll>
 
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
-          <RevealOnScroll delayMs={80}>
-            <div className="overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgba(42,26,16,0.4)]">
+          <RevealOnScroll delayMs={80} className="h-full">
+            <div className="h-full overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgba(42,26,16,0.4)]">
               <iframe
                 title={`${business.name} on Google Maps`}
                 src={mapEmbedSrc()}
@@ -68,7 +74,7 @@ export function Act4Visit() {
                 <p className="w-fit text-xs uppercase tracking-wide text-gradient">Address</p>
                 <p className="mt-1 text-ink">{business.addressLine}</p>
                 <p className="text-ink-dim">
-                  {business.locality}, {business.region}
+                  {business.locality}, {business.region} {business.postalCode}
                 </p>
               </div>
 
@@ -97,6 +103,16 @@ export function Act4Visit() {
                     Call {phone.display}
                   </a>
                 ))}
+
+                <a
+                  href={business.googleMaps.directionsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-faint px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-clay/40 hover:bg-clay/5 hover:text-clay"
+                >
+                  <PinIcon className="h-4 w-4" />
+                  Get directions
+                </a>
 
                 {business.whatsappE164 ? (
                   <a

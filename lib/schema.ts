@@ -19,8 +19,10 @@ export function buildLocalBusinessSchema() {
       streetAddress: business.addressLine,
       addressLocality: business.locality,
       addressRegion: business.region,
+      postalCode: business.postalCode,
       addressCountry: business.country,
     },
+    hasMap: business.googleMaps.listingUrl,
     geo: {
       "@type": "GeoCoordinates",
       latitude: business.geo.lat,
