@@ -1,5 +1,9 @@
-import { InstagramIcon, SparkleIcon } from "@/components/ui/icons";
+import { CrescentIcon, InstagramIcon, SparkleIcon } from "@/components/ui/icons";
+import { FestiveDecor } from "@/components/visual/FestiveDecor";
 import { business, offer } from "@/content/site-content";
+import { greeting, themeName } from "@/content/theme";
+
+const GreetingIcon = themeName === "eid" ? CrescentIcon : SparkleIcon;
 
 /**
  * The top-of-page offer banner. Dark wine gradient with gold hairlines, a
@@ -14,11 +18,21 @@ export function OfferBanner() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 w-1/6 -skew-x-12 animate-bar-shine bg-gradient-to-r from-transparent via-white/15 to-transparent"
       />
+      <FestiveDecor placement="banner" />
+
+      {/* Festival greeting (content/theme.ts), above the offer. */}
+      {greeting && (
+        <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2.5 border-b border-linen/10 px-5 pb-2 pt-2.5 text-center sm:px-8">
+          <GreetingIcon className="h-4 w-4 shrink-0 animate-twinkle text-amber" />
+          <p className="font-display text-base leading-snug text-gradient-light sm:text-lg">{greeting.banner}</p>
+          <GreetingIcon className="h-4 w-4 shrink-0 animate-twinkle text-amber [animation-delay:1.2s]" />
+        </div>
+      )}
 
       {/* Wide screens: one row. Medium: offer + button, then the terms below. Phones: stacked. */}
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-5 py-3 text-center sm:px-8">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 md:order-1">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-espresso shadow-[0_8px_18px_-8px_rgba(242,154,61,0.9)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-espresso shadow-[0_8px_18px_-8px_rgb(var(--rgb-orange)/0.9)]">
             <SparkleIcon className="h-3.5 w-3.5 animate-twinkle" />
             {offer.badge}
           </span>

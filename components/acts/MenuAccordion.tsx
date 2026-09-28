@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { CakeIcon, ChevronDownIcon, CupIcon, IceCreamIcon, SnackIcon, WrapIcon } from "@/components/ui/icons";
 import { offer, showcaseItems, type ShowcaseItem } from "@/content/site-content";
+import { themeName, type ThemeName } from "@/content/theme";
 
 const ICONS: Record<ShowcaseItem["icon"], typeof CakeIcon> = {
   cake: CakeIcon,
@@ -13,21 +14,52 @@ const ICONS: Record<ShowcaseItem["icon"], typeof CakeIcon> = {
   wrap: WrapIcon,
 };
 
+type Accent = { from: string; to: string };
+
 // Each category gets its own gradient, used for the icon badge, hover/open
 // border, accent bar, price chips and glow. Kept light enough that the dark
-// icon/text laid over it stays readable.
-const ACCENTS: Record<string, { from: string; to: string }> = {
-  cakes: { from: "#f9b8c8", to: "#ef7f8e" },
-  sweets: { from: "#f7d06a", to: "#f29a3d" },
-  "tea-coffee": { from: "#efc08e", to: "#c98657" },
-  "ice-cream": { from: "#f9c9dc", to: "#c4b0f0" },
-  shawarma: { from: "#f7b05c", to: "#ee6a55" },
+// icon/text laid over it stays readable. One set per theme (content/theme.ts).
+const THEME_ACCENTS: Record<ThemeName, Record<string, Accent>> = {
+  normal: {
+    cakes: { from: "#f9b8c8", to: "#ef7f8e" },
+    sweets: { from: "#f7d06a", to: "#f29a3d" },
+    "tea-coffee": { from: "#efc08e", to: "#c98657" },
+    "ice-cream": { from: "#f9c9dc", to: "#c4b0f0" },
+    shawarma: { from: "#f7b05c", to: "#ee6a55" },
+  },
+  "new-year": {
+    cakes: { from: "#d9d4f7", to: "#9d95e6" },
+    sweets: { from: "#f5e2a8", to: "#e0b95a" },
+    "tea-coffee": { from: "#e6dcc8", to: "#b6a07a" },
+    "ice-cream": { from: "#cfe0f7", to: "#8fb0e8" },
+    shawarma: { from: "#f3d49a", to: "#d9a441" },
+  },
+  eid: {
+    cakes: { from: "#f3e3a8", to: "#d9b45a" },
+    sweets: { from: "#bfe6cf", to: "#5fb88c" },
+    "tea-coffee": { from: "#e8d8b0", to: "#b99a5e" },
+    "ice-cream": { from: "#c9ecde", to: "#8fd0c0" },
+    shawarma: { from: "#f0d48a", to: "#c9953a" },
+  },
 };
-const DEFAULT_ACCENT = { from: "#f7c95c", to: "#ee6a55" };
+const DEFAULT_ACCENTS: Record<ThemeName, Accent> = {
+  normal: { from: "#f7c95c", to: "#ee6a55" },
+  "new-year": { from: "#f5e2a8", to: "#d9a441" },
+  eid: { from: "#f6dc8a", to: "#cf9a3c" },
+};
+// Each theme's --color-ivory (globals.css) as [r, g, b], for tint().
+const IVORY: Record<ThemeName, number[]> = {
+  normal: [255, 253, 248],
+  "new-year": [253, 253, 255],
+  eid: [252, 253, 249],
+};
+
+const ACCENTS = THEME_ACCENTS[themeName];
+const DEFAULT_ACCENT = DEFAULT_ACCENTS[themeName];
 
 /** Mixes a #rrggbb colour into the page's ivory: amount 1 = the colour itself, 0 = plain ivory. */
 function tint(hex: string, amount: number) {
-  const ivory = [255, 253, 248];
+  const ivory = IVORY[themeName];
   const n = parseInt(hex.slice(1), 16);
   const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   return `rgb(${rgb.map((c, i) => Math.round(c * amount + ivory[i] * (1 - amount))).join(" ")})`;
@@ -96,8 +128,8 @@ export function MenuAccordion() {
                 open
                   ? "shadow-[0_34px_64px_-34px_var(--glow)]"
                   : expandable
-                    ? "shadow-[0_22px_40px_-34px_rgba(42,26,16,0.35)] hover:-translate-y-1 hover:shadow-[0_34px_64px_-34px_var(--glow)]"
-                    : "shadow-[0_22px_40px_-34px_rgba(42,26,16,0.25)]"
+                    ? "shadow-[0_22px_40px_-34px_rgb(var(--rgb-ink)/0.35)] hover:-translate-y-1 hover:shadow-[0_34px_64px_-34px_var(--glow)]"
+                    : "shadow-[0_22px_40px_-34px_rgb(var(--rgb-ink)/0.25)]"
               }`}
             >
               <span

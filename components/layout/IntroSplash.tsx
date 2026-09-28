@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FestiveDecor } from "@/components/visual/FestiveDecor";
 import { business } from "@/content/site-content";
+import { greeting } from "@/content/theme";
 
 /** A 640px copy of the logo (41 KB vs 185 KB) so the splash isn't stuck waiting on the network. */
 const SPLASH_LOGO = "/images/WB-logo-intro.webp";
@@ -40,7 +42,7 @@ export function IntroSplash() {
       <div className="absolute inset-0 flex animate-intro-stage-out flex-col items-center justify-center gap-6">
         <div className="relative w-(--intro-logo)">
           {/* Black core (the logo's own background is pure black, so its edges disappear into it) with a warm rim. */}
-          <div className="absolute left-[52.7%] top-[52%] aspect-square w-[300%] -translate-x-1/2 -translate-y-1/2 animate-intro-aura bg-[radial-gradient(circle_closest-side,#000_0_54%,rgba(242,154,61,0.2)_71%,rgba(194,37,95,0.08)_86%,transparent)]" />
+          <div className="absolute left-[52.7%] top-[52%] aspect-square w-[300%] -translate-x-1/2 -translate-y-1/2 animate-intro-aura bg-[radial-gradient(circle_closest-side,#000_0_54%,rgb(var(--rgb-orange)/0.2)_71%,rgb(var(--rgb-clay)/0.08)_86%,transparent)]" />
 
           <div className="relative isolate animate-intro-logo overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
@@ -63,9 +65,10 @@ export function IntroSplash() {
           >
             <defs>
               <linearGradient id="intro-ring-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#f7c95c" />
-                <stop offset="55%" stopColor="#f29a3d" />
-                <stop offset="100%" stopColor="#ee6a55" />
+                {/* colours via `style`: SVG presentation attributes don't reliably resolve var() */}
+                <stop offset="0%" style={{ stopColor: "var(--color-gold)" }} />
+                <stop offset="55%" style={{ stopColor: "var(--color-orange)" }} />
+                <stop offset="100%" style={{ stopColor: "var(--color-coral)" }} />
               </linearGradient>
             </defs>
             <circle
@@ -79,11 +82,13 @@ export function IntroSplash() {
               className="animate-intro-ring"
             />
           </svg>
+
+          <FestiveDecor placement="splash" />
         </div>
 
         <p className="mt-[calc(var(--intro-logo)*0.2)] flex animate-intro-tagline items-center gap-3 text-xs font-medium uppercase tracking-[0.4em] text-linen/90 sm:text-sm">
           <span className="h-px w-6 bg-sun opacity-70" />
-          Baked in {business.locality}
+          {greeting ? greeting.splash : `Baked in ${business.locality}`}
           <span className="h-px w-6 bg-sun opacity-70" />
         </p>
       </div>

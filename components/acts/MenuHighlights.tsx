@@ -20,7 +20,7 @@ export function MenuHighlights() {
         />
         {/* light tint: a little darker at the edges and behind the text, a hint of wine to match the theme */}
         <div className="absolute inset-0 bg-gradient-to-b from-espresso/55 via-espresso/20 to-espresso/60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,rgba(30,17,8,0.5),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,rgb(var(--rgb-espresso)/0.5),transparent)]" />
       </div>
 
       <div className="relative mx-auto w-full max-w-4xl text-center">

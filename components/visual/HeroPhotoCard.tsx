@@ -23,7 +23,7 @@ export function HeroPhotoCard() {
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink-faint bg-linen-deep shadow-[0_35px_70px_-35px_rgba(42,26,16,0.4)] sm:aspect-[3/4]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink-faint bg-linen-deep shadow-[0_35px_70px_-35px_rgb(var(--rgb-ink)/0.4)] sm:aspect-[3/4]">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
         <img
           src="/images/hero-bg.avif"
@@ -31,7 +31,7 @@ export function HeroPhotoCard() {
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-80"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,_rgba(247,201,92,0.3)_0%,_transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,_rgb(var(--rgb-gold)/0.3)_0%,_transparent_55%)]" />
 
         {FRAMES.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer
@@ -46,7 +46,7 @@ export function HeroPhotoCard() {
         ))}
       </div>
 
-      <div className="absolute -bottom-5 left-6 rounded-full border border-ink-faint bg-ivory px-5 py-2.5 text-xs font-medium tracking-wide text-ink shadow-[0_15px_30px_-15px_rgba(42,26,16,0.3)] sm:text-sm">
+      <div className="absolute -bottom-5 left-6 rounded-full border border-ink-faint bg-ivory px-5 py-2.5 text-xs font-medium tracking-wide text-ink shadow-[0_15px_30px_-15px_rgb(var(--rgb-ink)/0.3)] sm:text-sm">
         Freshly baked, every day
       </div>
     </div>

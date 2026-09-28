@@ -71,7 +71,7 @@ export function OfferCard() {
     <section id="offer" aria-labelledby="offer-heading" className="px-6 py-12 sm:px-12 sm:py-16">
       <RevealOnScroll className="mx-auto max-w-5xl">
         {/* Border layer: a conic gradient that rotates; the notches below sit on top of it. */}
-        <div className="group relative rounded-[1.75rem] border-spin p-[2px] shadow-[0_44px_80px_-44px_rgba(194,37,95,0.6)] transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_54px_90px_-40px_rgba(238,106,85,0.6)]">
+        <div className="group relative rounded-[1.75rem] border-spin p-[2px] shadow-[0_44px_80px_-44px_rgb(var(--rgb-clay)/0.6)] transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_54px_90px_-40px_rgb(var(--rgb-coral)/0.6)]">
           {/* ticket notches (wide screens: the price panel is 18rem wide) */}
           <span
             aria-hidden="true"
@@ -90,7 +90,7 @@ export function OfferCard() {
             {/* pointer-following spotlight */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),rgba(247,201,92,0.16),transparent_60%)]"
+              className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),rgb(var(--rgb-gold)/0.16),transparent_60%)]"
             />
             {/* slow light streak */}
             <span
@@ -125,7 +125,7 @@ export function OfferCard() {
                 </span>
               ))}
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-espresso shadow-[0_8px_18px_-8px_rgba(242,154,61,0.9)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-espresso shadow-[0_8px_18px_-8px_rgb(var(--rgb-orange)/0.9)]">
                 <SparkleIcon className="h-3.5 w-3.5 animate-twinkle" />
                 {offer.badge}
               </span>
@@ -147,7 +147,7 @@ export function OfferCard() {
                       key={day}
                       className={`relative flex h-11 items-center justify-center rounded-xl text-xs font-semibold sm:w-14 ${
                         active
-                          ? "animate-glow-pulse bg-sun text-espresso shadow-[0_12px_22px_-10px_rgba(242,154,61,0.9)]"
+                          ? "animate-glow-pulse bg-sun text-espresso shadow-[0_12px_22px_-10px_rgb(var(--rgb-orange)/0.9)]"
                           : "border border-linen/15 text-linen/40"
                       } ${isToday ? "ring-2 ring-linen ring-offset-2 ring-offset-espresso" : ""}`}
                     >

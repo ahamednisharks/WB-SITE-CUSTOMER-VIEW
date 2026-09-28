@@ -45,7 +45,7 @@ export function Act4Visit() {
         </RevealOnScroll>
 
         <RevealOnScroll delayMs={40}>
-          <div className="group mt-10 overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgba(42,26,16,0.4)]">
+          <div className="group mt-10 overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgb(var(--rgb-ink)/0.4)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
             <img
               src="/images/display-case.avif"
@@ -57,7 +57,7 @@ export function Act4Visit() {
 
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
           <RevealOnScroll delayMs={80} className="h-full">
-            <div className="h-full overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgba(42,26,16,0.4)]">
+            <div className="h-full overflow-hidden rounded-2xl border border-ink-faint shadow-[0_25px_50px_-35px_rgb(var(--rgb-ink)/0.4)]">
               <iframe
                 title={`${business.name} on Google Maps`}
                 src={mapEmbedSrc()}
@@ -69,7 +69,7 @@ export function Act4Visit() {
           </RevealOnScroll>
 
           <RevealOnScroll delayMs={140}>
-            <div className="flex h-full flex-col justify-center gap-6 rounded-2xl border border-ink-faint bg-ivory p-6 shadow-[0_25px_50px_-35px_rgba(42,26,16,0.25)] sm:p-8">
+            <div className="flex h-full flex-col justify-center gap-6 rounded-2xl border border-ink-faint bg-ivory p-6 shadow-[0_25px_50px_-35px_rgb(var(--rgb-ink)/0.25)] sm:p-8">
               <div>
                 <p className="w-fit text-xs uppercase tracking-wide text-gradient">Address</p>
                 <p className="mt-1 text-ink">{business.addressLine}</p>

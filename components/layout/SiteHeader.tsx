@@ -59,7 +59,7 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-40 border-b backdrop-blur transition-[background-color,border-color,box-shadow] duration-300 supports-[backdrop-filter]:bg-linen/70 ${
-        scrolled ? "border-ink-faint bg-linen/85 shadow-[0_1px_0_rgba(42,26,16,0.05)]" : "border-transparent bg-linen/40"
+        scrolled ? "border-ink-faint bg-linen/85 shadow-[0_1px_0_rgb(var(--rgb-ink)/0.05)]" : "border-transparent bg-linen/40"
       }`}
     >
       <UtilityBar />

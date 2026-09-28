@@ -7,7 +7,9 @@ import { OfferBanner } from "@/components/layout/OfferBanner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DraftBadge } from "@/components/layout/DraftBadge";
 import { WhatsAppFloatButton } from "@/components/ui/WhatsAppFloatButton";
+import { FestiveEffects } from "@/components/visual/FestiveEffects";
 import { business, seo } from "@/content/site-content";
+import { themeName } from "@/content/theme";
 import { buildLocalBusinessSchema } from "@/lib/schema";
 
 const playfair = Playfair_Display({
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const schema = buildLocalBusinessSchema();
 
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${workSans.variable} h-full antialiased`}>
+    <html lang="en-IN" data-theme={themeName} className={`${playfair.variable} ${workSans.variable} h-full antialiased`}>
       <body className="min-h-full bg-linen text-ink">
         <IntroSplash />
         <Script
@@ -65,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OfferBanner />
         <SiteHeader />
         {children}
+        <FestiveEffects />
         <WhatsAppFloatButton />
         <DraftBadge />
       </body>

@@ -1,3 +1,4 @@
+import { FestiveDecor } from "@/components/visual/FestiveDecor";
 import { HeroPhotoCard } from "@/components/visual/HeroPhotoCard";
 import { RevealOnMount } from "@/components/ui/RevealOnMount";
 import { hero } from "@/content/site-content";
@@ -7,12 +8,13 @@ export function Act1Hero() {
     <section className="relative isolate overflow-hidden bg-hero px-6 pb-20 pt-14 sm:px-12 sm:pb-28 sm:pt-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-8 -z-10 h-[34rem] w-[34rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgba(247,201,92,0.4),rgba(238,106,85,0.14)_55%,transparent)]"
+        className="pointer-events-none absolute -right-24 -top-8 -z-10 h-[34rem] w-[34rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgb(var(--rgb-gold)/0.4),rgb(var(--rgb-coral)/0.14)_55%,transparent)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-48 bottom-4 -z-10 h-[28rem] w-[28rem] animate-float rounded-full bg-[radial-gradient(circle,rgba(194,37,95,0.14),transparent_65%)] [animation-delay:-4s]"
+        className="pointer-events-none absolute -left-48 bottom-4 -z-10 h-[28rem] w-[28rem] animate-float rounded-full bg-[radial-gradient(circle,rgb(var(--rgb-clay)/0.14),transparent_65%)] [animation-delay:-4s]"
       />
+      <FestiveDecor placement="hero" className="-z-10" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="max-w-xl">

@@ -13,7 +13,7 @@ export function Act3Craft() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start lg:gap-16">
           <RevealOnScroll delayMs={40} className="lg:order-2">
-            <div className="group aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink-faint shadow-[0_35px_70px_-35px_rgba(42,26,16,0.4)]">
+            <div className="group aspect-[4/5] overflow-hidden rounded-[2rem] border border-ink-faint shadow-[0_35px_70px_-35px_rgb(var(--rgb-ink)/0.4)]">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
               <img
                 src="/images/patisserie-case.avif"

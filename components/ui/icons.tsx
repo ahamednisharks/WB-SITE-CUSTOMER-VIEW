@@ -216,3 +216,37 @@ export function WhatsAppIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Festive (Eid): crescent moon, filled */
+export function CrescentIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
+
+/** Festive: five-point star, filled */
+export function StarIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="m12 2.5 2.9 6.1 6.6.7-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.7L12 2.5Z" />
+    </svg>
+  );
+}
+
+/** Festive (Eid): hanging lantern — body in currentColor, windows glow in --color-gold */
+export function LanternIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 36" fill="currentColor" className={className} aria-hidden="true">
+      <circle cx="12" cy="2.5" r="1.8" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M7 9h10l-2-4.5H9L7 9Z" />
+      <path d="M6 9h12l2 6-2 11H6L4 15l2-6Z" />
+      <path d="M9.5 11.5h5l1 3.5-1 8h-5l-1-8 1-3.5Z" style={{ fill: "var(--color-gold)" }} />
+      <path d="M12 11.5v11.5M8.6 15h6.8" fill="none" stroke="currentColor" strokeWidth="0.8" />
+      <path d="M7 26h10l-2 3H9l-2-3Z" />
+      <path d="M12 29v4" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="12" cy="34" r="1.3" />
+    </svg>
+  );
+}

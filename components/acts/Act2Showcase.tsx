@@ -6,11 +6,11 @@ export function Act2Showcase() {
     <section id="showcase" className="relative isolate overflow-hidden bg-linen px-6 py-24 sm:px-12">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-24 -z-10 h-[30rem] w-[30rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgba(247,201,92,0.28),transparent)]"
+        className="pointer-events-none absolute -left-40 top-24 -z-10 h-[30rem] w-[30rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgb(var(--rgb-gold)/0.28),transparent)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-24 -z-10 h-[32rem] w-[32rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgba(194,37,95,0.12),transparent)] [animation-delay:-5s]"
+        className="pointer-events-none absolute -right-40 bottom-24 -z-10 h-[32rem] w-[32rem] animate-float rounded-full bg-[radial-gradient(circle_closest-side,rgb(var(--rgb-clay)/0.12),transparent)] [animation-delay:-5s]"
       />
 
       <div className="mx-auto max-w-6xl">

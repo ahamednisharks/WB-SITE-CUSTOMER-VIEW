@@ -20,13 +20,14 @@ export function StudentBadge() {
       aria-label={`${studentOffer.item} ${studentOffer.price} for ${studentOffer.audience.toLowerCase()}`}
       className="absolute right-3 top-3 z-10 sm:right-8 sm:top-6"
     >
-      <div className="relative h-[6.75rem] w-[6.75rem] animate-bob drop-shadow-[0_14px_22px_rgba(30,17,8,0.55)] sm:h-40 sm:w-40">
+      <div className="relative h-[6.75rem] w-[6.75rem] animate-bob drop-shadow-[0_14px_22px_rgb(var(--rgb-espresso)/0.55)] sm:h-40 sm:w-40">
         <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full animate-spin-slow">
           <defs>
             <linearGradient id="student-badge-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#f7d06a" />
-              <stop offset="55%" stopColor="#f29a3d" />
-              <stop offset="100%" stopColor="#ee6a55" />
+              {/* colours via `style`: SVG presentation attributes don't reliably resolve var() */}
+              <stop offset="0%" style={{ stopColor: "var(--color-gold-light)" }} />
+              <stop offset="55%" style={{ stopColor: "var(--color-orange)" }} />
+              <stop offset="100%" style={{ stopColor: "var(--color-coral)" }} />
             </linearGradient>
           </defs>
           <polygon points={STARBURST} fill="url(#student-badge-gold)" />

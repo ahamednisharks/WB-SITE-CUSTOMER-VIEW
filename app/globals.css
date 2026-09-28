@@ -13,9 +13,25 @@
   --color-clay: #c2255f;
   --color-espresso: #1e1108;
   --color-espresso-dim: rgba(251, 243, 228, 0.72);
+  --color-linen-light: #fdf5e6;
+
+  /* The "sun" colours behind every gold-to-coral gradient, glow and shadow. */
+  --color-gold: #f7c95c;
+  --color-gold-light: #f7d06a;
+  --color-orange: #f29a3d;
+  --color-coral: #ee6a55;
+
+  /* Bare "r g b" channels for see-through glows and shadows: rgb(var(--rgb-gold) / 0.3). */
+  --rgb-gold: 247 201 92;
+  --rgb-orange: 242 154 61;
+  --rgb-coral: 238 106 85;
+  --rgb-clay: 194 37 95;
+  --rgb-ink: 42 26 16;
+  --rgb-espresso: 30 17 8;
+  --rgb-wine: 90 26 58;
 
   /* Gradients */
-  --gradient-sun: linear-gradient(115deg, #f7c95c 0%, #f29a3d 48%, #ee6a55 100%);
+  --gradient-sun: linear-gradient(115deg, var(--color-gold) 0%, var(--color-orange) 48%, var(--color-coral) 100%);
   --gradient-text: linear-gradient(100deg, #a3510d 0%, #b81f57 100%);
   --gradient-night: linear-gradient(135deg, #1e1108 0%, #3a1226 55%, #5a1a3a 100%);
   --gradient-cream: linear-gradient(180deg, #fbf3e4 0%, #fae7d8 100%);
@@ -23,6 +39,78 @@
 
   --font-display: var(--font-playfair);
   --font-body: var(--font-work-sans);
+}
+
+/* Festival themes — picked by `currentTheme` in content/theme.ts, which sets
+   data-theme on <html>. Each block re-colours the tokens above; everything
+   built from them (utilities, gradients, glows) follows. The sun colours stay
+   light so the dark text on btn-sun / bg-sun stays readable. */
+:root[data-theme="eid"] {
+  /* Emerald + gold */
+  --color-linen: #f3f8f1;
+  --color-linen-deep: #e3efe4;
+  --color-linen-light: #f8fbf6;
+  --color-ivory: #fcfdf9;
+  --color-ink: #0f2a20;
+  --color-ink-dim: rgba(15, 42, 32, 0.68);
+  --color-ink-faint: rgba(15, 42, 32, 0.14);
+  --color-amber: #c9a227;
+  --color-amber-deep: #8a6d12;
+  --color-clay: #0f7a55;
+  --color-espresso: #06140f;
+  --color-espresso-dim: rgba(243, 248, 241, 0.72);
+
+  --color-gold: #f6dc8a;
+  --color-gold-light: #f8e39c;
+  --color-orange: #e6b94f;
+  --color-coral: #cf9a3c;
+
+  --rgb-gold: 246 220 138;
+  --rgb-orange: 230 185 79;
+  --rgb-coral: 207 154 60;
+  --rgb-clay: 15 122 85;
+  --rgb-ink: 15 42 32;
+  --rgb-espresso: 6 20 15;
+  --rgb-wine: 11 58 42;
+
+  --gradient-text: linear-gradient(100deg, #0b6b47 0%, #9a7614 100%);
+  --gradient-night: linear-gradient(135deg, #06140f 0%, #0b3a2a 55%, #0f5a40 100%);
+  --gradient-cream: linear-gradient(180deg, #f3f8f1 0%, #e6f1e6 100%);
+  --gradient-blush: linear-gradient(160deg, #e6f2e8 0%, #f5eed4 100%);
+}
+
+:root[data-theme="new-year"] {
+  /* Midnight navy + gold */
+  --color-linen: #f5f4fb;
+  --color-linen-deep: #e8e6f4;
+  --color-linen-light: #fafaff;
+  --color-ivory: #fdfdff;
+  --color-ink: #141a33;
+  --color-ink-dim: rgba(20, 26, 51, 0.68);
+  --color-ink-faint: rgba(20, 26, 51, 0.14);
+  --color-amber: #c9a24a;
+  --color-amber-deep: #94742a;
+  --color-clay: #4b52c9;
+  --color-espresso: #0a0e22;
+  --color-espresso-dim: rgba(245, 244, 251, 0.72);
+
+  --color-gold: #f5e2a8;
+  --color-gold-light: #f7e8b8;
+  --color-orange: #e8c066;
+  --color-coral: #d9a441;
+
+  --rgb-gold: 245 226 168;
+  --rgb-orange: 232 192 102;
+  --rgb-coral: 217 164 65;
+  --rgb-clay: 75 82 201;
+  --rgb-ink: 20 26 51;
+  --rgb-espresso: 10 14 34;
+  --rgb-wine: 42 34 102;
+
+  --gradient-text: linear-gradient(100deg, #8a6414 0%, #3a3fb0 100%);
+  --gradient-night: linear-gradient(135deg, #0a0e22 0%, #141c4a 55%, #2a2266 100%);
+  --gradient-cream: linear-gradient(180deg, #f5f4fb 0%, #ebe8f7 100%);
+  --gradient-blush: linear-gradient(160deg, #ece9f8 0%, #f6efdc 100%);
 }
 
 @theme inline {
@@ -37,6 +125,9 @@
   --color-clay: var(--color-clay);
   --color-espresso: var(--color-espresso);
   --color-espresso-dim: var(--color-espresso-dim);
+  --color-gold: var(--color-gold);
+  --color-orange: var(--color-orange);
+  --color-coral: var(--color-coral);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --animate-float: float 9s ease-in-out infinite;
@@ -58,6 +149,61 @@
   --animate-intro-door-up: intro-door-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
   --animate-intro-door-down: intro-door-down 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
   --animate-intro-root: intro-root 2.75s linear forwards;
+  --animate-lantern-swing: lantern-swing 5s ease-in-out infinite;
+  --animate-confetti-fall: confetti-fall 9s linear infinite;
+  --animate-confetti-flutter: confetti-flutter 2.4s ease-in-out infinite;
+  --animate-bulb-glow: bulb-glow 1.65s ease-in-out infinite;
+}
+
+/* Festival decorations (components/visual/FestiveDecor.tsx, LightString.tsx). */
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lantern-swing {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+/* Put on a full-height column whose confetti piece sits at its bottom edge:
+   moving the column from -100% to 0 carries the piece from the top of the
+   section to the bottom, using only a transform. */
+@keyframes confetti-fall {
+  0% {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-flutter {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 10px 0;
+    rotate: 200deg;
+  }
 }
 
 @keyframes bob {
@@ -184,10 +330,10 @@
 @keyframes glow-pulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 rgba(247, 201, 92, 0));
+    filter: drop-shadow(0 0 0 rgb(var(--rgb-gold) / 0));
   }
   50% {
-    filter: drop-shadow(0 0 10px rgba(247, 201, 92, 0.55));
+    filter: drop-shadow(0 0 10px rgb(var(--rgb-gold) / 0.55));
   }
 }
 
@@ -268,11 +414,11 @@
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 15px 30px -10px rgba(42, 26, 16, 0.5), 0 0 0 0 rgba(242, 154, 61, 0.45);
+    box-shadow: 0 15px 30px -10px rgb(var(--rgb-ink) / 0.5), 0 0 0 0 rgb(var(--rgb-orange) / 0.45);
   }
   70%,
   100% {
-    box-shadow: 0 15px 30px -10px rgba(42, 26, 16, 0.5), 0 0 0 16px rgba(242, 154, 61, 0);
+    box-shadow: 0 15px 30px -10px rgb(var(--rgb-ink) / 0.5), 0 0 0 16px rgb(var(--rgb-orange) / 0);
   }
 }
 
@@ -302,9 +448,9 @@
 
 @utility bg-hero {
   background-image:
-    radial-gradient(48rem 26rem at 90% 24%, rgba(247, 201, 92, 0.3), transparent 65%),
-    radial-gradient(40rem 24rem at -4% 78%, rgba(238, 106, 85, 0.13), transparent 65%),
-    linear-gradient(180deg, #fdf5e6 0%, #fbf3e4 100%);
+    radial-gradient(48rem 26rem at 90% 24%, rgb(var(--rgb-gold) / 0.3), transparent 65%),
+    radial-gradient(40rem 24rem at -4% 78%, rgb(var(--rgb-coral) / 0.13), transparent 65%),
+    linear-gradient(180deg, var(--color-linen-light) 0%, var(--color-linen) 100%);
 }
 
 /* Gradient text — the dark-ended one for light backgrounds, the bright one for dark. */
@@ -324,7 +470,7 @@
 
 /* Gradient that travels around the edge of an element — put it on a wrapper with a little padding. */
 @utility border-spin {
-  background-image: conic-gradient(from var(--angle, 0deg), #f7c95c, #ee6a55, #c2255f, #f7c95c);
+  background-image: conic-gradient(from var(--angle, 0deg), var(--color-gold), var(--color-coral), var(--color-clay), var(--color-gold));
   animation: spin-angle 7s linear infinite;
 }
 
@@ -342,7 +488,7 @@
   &:hover {
     background-position: 100% 50%;
     transform: translateY(-2px);
-    box-shadow: 0 14px 26px -14px rgba(238, 106, 85, 0.7);
+    box-shadow: 0 14px 26px -14px rgb(var(--rgb-coral) / 0.7);
   }
 }
 
@@ -363,7 +509,7 @@ body {
 }
 
 ::selection {
-  background: #f7c95c;
+  background: var(--color-gold);
   color: var(--color-espresso);
 }
 

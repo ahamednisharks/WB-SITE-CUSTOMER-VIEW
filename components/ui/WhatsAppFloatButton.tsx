@@ -28,7 +28,7 @@ export function WhatsAppFloatButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Order on WhatsApp"
-      className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-sun text-espresso shadow-[0_15px_30px_-10px_rgba(42,26,16,0.5)] transition-transform hover:scale-105 animate-pulse-ring sm:bottom-6 sm:right-6"
+      className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-sun text-espresso shadow-[0_15px_30px_-10px_rgb(var(--rgb-ink)/0.5)] transition-transform hover:scale-105 animate-pulse-ring sm:bottom-6 sm:right-6"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>
