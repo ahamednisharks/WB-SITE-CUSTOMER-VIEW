@@ -145,12 +145,13 @@ export const showcaseItems: ShowcaseItem[] = [
     description: "Celebration and everyday cakes, made to order.",
     icon: "cake",
     items: [
-      // No photo yet — the supplied file has a checkerboard pattern baked into
-      // the pixels (not real transparency) that shows as a visible glitch.
-      { id: "white-forest", name: "White Forest", price: "₹650" },
+      // A 640px square copy of WhiteForestCake.png (75 KB vs 2 MB), padded so the
+      // square card doesn't crop the cake's sides.
+      { id: "white-forest", name: "White Forest", price: "₹650", image: "/images/white-forest-cake.webp" },
       // No photo yet — the supplied file had a visible stock-site watermark.
       { id: "red-velvet", name: "Red Velvet", price: "₹700" },
-      // No photo yet — same baked-in checkerboard issue as White Forest.
+      // No photo yet — the supplied file has a checkerboard pattern baked into
+      // the pixels (not real transparency) that shows as a visible glitch.
       { id: "black-forest", name: "Black Forest", price: "₹600" },
       { id: "butterscotch", name: "Butterscotch", price: "₹380", image: "/images/butterscotch.jpeg" },
       { id: "vanilla", name: "Vanilla", price: "₹360", image: "/images/vanilla.jpeg" },
