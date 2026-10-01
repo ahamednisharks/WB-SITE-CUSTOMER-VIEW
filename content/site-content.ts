@@ -7,8 +7,9 @@
  * ============================================================
  *  1. business.phones                                (both numbers are 11 digits
  *     as supplied — confirm the correct 10-digit numbers)
- *  2. business.whatsappE164                          (currently placeholder)
- *  3. business.hours                                 (currently placeholder)
+ *  2. business.whatsappE164                          (set to the first shop
+ *     number — confirm the correct 10-digit number)
+ *  3. business.hours                                 (DONE — Everyday 10 AM - 9 PM)
  *  4. business.facebookUrl                           (confirm the link opens the page)
  *  5. business.instagramUrl                          (confirm exact URL)
  *  6. business.geo / business.googleMaps             (DONE — exact pin from the
@@ -46,12 +47,25 @@ export const business = {
     { display: "83434646461", e164: "+9183434646461" },
   ],
 
-  // PLACEHOLDER — replace before launch.
-  whatsappE164: "",
+  // WhatsApp number in wa.me form: country code then number, digits only (no
+  // "+", spaces or dashes). Set to the first shop number above. Like both
+  // phone numbers it has 11 digits where Indian mobiles have 10 — confirm the
+  // correct digits before launch, or the wa.me link will not open a chat.
+  whatsappE164: "9174181917116",
   whatsappMessage: "Hi! I'd like to order from The Wonder Bakery.",
 
-  // PLACEHOLDER — confirm hours with the owner.
-  hours: [] as { days: string; time: string }[],
+  // Owner-confirmed. `days`/`time` are the display text; `dayOfWeek`/`opens`/
+  // `closes` are the same hours in schema.org form (day names, 24h "HH:MM")
+  // for the LocalBusiness structured data.
+  hours: [
+    {
+      days: "Everyday",
+      time: "10 AM - 9 PM",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "10:00",
+      closes: "21:00",
+    },
+  ],
 
   instagramHandle: "@the_wonder_bakery",
   instagramUrl: "https://www.instagram.com/the_wonder_bakery/",
@@ -134,6 +148,8 @@ export type ShowcaseItem = {
   priceNote?: string;
   items?: MenuItem[];
   icon: "cake" | "snack" | "cup" | "ice-cream" | "wrap";
+  /** Small seal pinned to the card's top-left corner; `label` is the alt text. */
+  badge?: { image: string; label: string };
 };
 
 // DRAFT descriptions — pending owner review for accuracy and pricing.
@@ -149,13 +165,20 @@ export const showcaseItems: ShowcaseItem[] = [
       // square card doesn't crop the cake's sides.
       { id: "white-forest", name: "White Forest", price: "₹650", image: "/images/white-forest-cake.webp" },
       // No photo yet — the supplied file had a visible stock-site watermark.
-      { id: "red-velvet", name: "Red Velvet", price: "₹700" },
+      { id: "red-velvet", name: "Red Velvet", price: "₹700", image: "/images/redVelvat.png" },
       // No photo yet — the supplied file has a checkerboard pattern baked into
       // the pixels (not real transparency) that shows as a visible glitch.
       { id: "black-forest", name: "Black Forest", price: "₹600" },
       { id: "butterscotch", name: "Butterscotch", price: "₹380", image: "/images/butterscotch.jpeg" },
-      { id: "vanilla", name: "Vanilla", price: "₹360", image: "/images/vanilla.jpeg" },
-      { id: "strawberry", name: "Strawberry", price: "₹360", image: "/images/strawberry.jpeg" },
+      // Owner-supplied whole-cake photo (was vennila_Cake.jpeg). It carries a faint
+      // tiled Pngtree watermark — replace with the bakery's own photo before launch.
+      // The earlier clean slice photo is still at /images/vanilla.jpeg.
+      { id: "vanilla", name: "Vanilla", price: "₹360", image: "/images/vanilla-cake.jpeg" },
+      // Owner-supplied whole-cake photo (was strawberry_cake.jpeg). A very faint
+      // tiled stock-site watermark sits in its white background (only visible with
+      // the contrast boosted) — replace with the bakery's own photo before launch.
+      // The earlier slice photo is still at /images/strawberry.jpeg.
+      { id: "strawberry", name: "Strawberry", price: "₹360", image: "/images/strawberry-cake.jpeg" },
       { id: "plain-cake", name: "Plain Cake", price: "₹10/pc", image: "/images/plain-cake.jpeg" },
       // No photo yet — the supplied file had a visible stock-site watermark.
       { id: "pudding-cake", name: "Pudding Cake", price: "₹10/pc" },
@@ -170,10 +193,13 @@ export const showcaseItems: ShowcaseItem[] = [
     title: "Sweets & Kaaram",
     description: "Traditional sweets and spiced snacks, done the classic way.",
     icon: "snack",
+    // Owner-supplied seal (halalTag.png) with its checkerboard background made transparent.
+    badge: { image: "/images/halal-tag.png", label: "Halal" },
     items: [
       { id: "egg-puffs", name: "Egg Puffs", price: "₹15", image: "/images/egg-puffs.jpeg" },
       { id: "veg-puffs", name: "Veg Puffs", price: "₹15", image: "/images/veg-puffs.jpeg" },
-      { id: "chicken-samosa", name: "Chicken Samosa", price: "₹15" },
+      // Owner-supplied (was ChickenSamosa.jpeg).
+      { id: "chicken-samosa", name: "Chicken Samosa", price: "₹15", image: "/images/chicken-samosa.jpeg" },
       { id: "egg-sandwich", name: "Egg Sandwich", price: "₹20", image: "/images/egg-sandwich.jpeg" },
       { id: "chicken-sandwich", name: "Chicken Sandwich", price: "₹20", image: "/images/chicken-sandwich.jpeg" },
       { id: "mini-pizza", name: "Mini Pizza", price: "₹20", image: "/images/mini-pizza.jpeg" },
@@ -187,9 +213,10 @@ export const showcaseItems: ShowcaseItem[] = [
     description: "The daily cup and the rest of the drinks counter — hot, strong, and ready when you are.",
     icon: "cup",
     items: [
+      // Cleaned copy of the owner-supplied MasalaTea.jpeg: the grey checkerboard
+      // baked into its background was flattened to white so it blends into the card.
+      { id: "tea", name: "Tea (Masala Chai)", price: "₹10", image: "/images/masala-tea.jpeg" },
       // No photo yet — the supplied file has a baked-in checkerboard artifact.
-      { id: "tea", name: "Tea (Masala Chai)", price: "₹10" },
-      // No photo yet — same baked-in checkerboard issue as Tea.
       { id: "ginger-tea", name: "Ginger Tea", price: "₹10" },
       { id: "lemon-tea", name: "Lemon Tea", price: "₹10", image: "/images/lemon-tea.jpeg" },
       { id: "green-tea", name: "Green Tea", price: "₹10", image: "/images/green-tea.jpeg" },
@@ -200,7 +227,7 @@ export const showcaseItems: ShowcaseItem[] = [
       { id: "karupatti-coffee", name: "Karupatti Coffee", price: "₹15" },
       { id: "badam-milk", name: "Badam Milk", price: "₹15", image: "/images/badam-milk.jpeg" },
       { id: "boost", name: "Boost", price: "₹15" },
-      { id: "horlicks", name: "Horlicks", price: "₹15" },
+      { id: "horlicks", name: "Horlicks", price: "₹15", image: "http://googleusercontent.com/image_collection/image_retrieval/9886407872140587037" },
     ],
   },
   {

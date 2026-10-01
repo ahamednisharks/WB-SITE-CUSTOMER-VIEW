@@ -28,8 +28,8 @@ Every section renders real semantic HTML (headings, menu text, address, hours) w
 ## Before launch — owner checklist
 
 - [ ] Confirm phone numbers (`business.phones`) — both were supplied with 11 digits, Indian mobiles have 10
-- [ ] Real WhatsApp number (`business.whatsappE164`)
-- [ ] Business hours (`business.hours`)
+- [ ] Confirm the WhatsApp number (`business.whatsappE164`) — set to the first shop number, which also needs its 10 digits confirmed
+- [x] Business hours (`business.hours`) — Everyday 10 AM - 9 PM
 - [ ] Confirm the Facebook URL (`business.facebookUrl`) opens the page — it has no trailing numeric ID
 - [ ] Confirm Instagram URL (`business.instagramUrl`) still matches
 - [x] Exact Google Maps pin — set in `business.geo` / `business.googleMaps` from the shop's listing

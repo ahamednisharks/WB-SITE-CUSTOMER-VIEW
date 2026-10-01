@@ -86,6 +86,8 @@ export function MenuAccordion() {
         const panelId = `menu-${category.id}-panel`;
         const accent = ACCENTS[category.id] ?? DEFAULT_ACCENT;
         const previews = items.filter((item) => item.image).slice(0, PREVIEW_COUNT);
+        // extra left padding keeps the header clear of the seal pinned to the card's top-left corner
+        const headPad = category.badge ? "p-5 pl-[3.75rem] sm:p-6 sm:pl-[4.25rem]" : "p-5 sm:p-6";
         const accentStyle = {
           "--accent": `linear-gradient(135deg, ${accent.from}, ${accent.to})`,
           "--glow": `${accent.to}66`,
@@ -156,7 +158,7 @@ export function MenuAccordion() {
                       aria-expanded={open}
                       aria-controls={panelId}
                       onClick={() => setOpenId(open ? null : category.id)}
-                      className="group/head relative flex w-full items-center gap-4 overflow-hidden p-5 text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-clay sm:gap-5 sm:p-6"
+                      className={`group/head relative flex w-full items-center gap-4 overflow-hidden ${headPad} text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-clay sm:gap-5`}
                     >
                       {/* one-off light sweep on hover */}
                       <span
@@ -210,7 +212,7 @@ export function MenuAccordion() {
                     </button>
                   </h3>
                 ) : (
-                  <h3 className="relative flex items-center gap-4 p-5 sm:gap-5 sm:p-6">
+                  <h3 className={`relative flex items-center gap-4 sm:gap-5 ${headPad}`}>
                     {heading}
                     {category.id === offer.categoryId ? (
                       <span className="shrink-0 rounded-full bg-[image:var(--accent)] px-3 py-1 font-body text-xs font-semibold text-espresso shadow-md">
@@ -286,6 +288,17 @@ export function MenuAccordion() {
                   </div>
                 )}
               </div>
+
+              {category.badge && (
+                // seal pinned over the card's top-left corner; sits outside the clipped inner box so it can overhang
+                // eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer
+                <img
+                  src={category.badge.image}
+                  alt={category.badge.label}
+                  loading="lazy"
+                  className="pointer-events-none absolute -left-1.5 -top-1.5 z-10 h-auto w-14 drop-shadow-[0_8px_12px_rgb(var(--rgb-ink)/0.35)] sm:w-16"
+                />
+              )}
             </div>
           </RevealOnScroll>
         );

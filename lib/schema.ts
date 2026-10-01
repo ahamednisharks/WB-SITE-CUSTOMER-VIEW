@@ -38,9 +38,9 @@ export function buildLocalBusinessSchema() {
   if (business.hours.length > 0) {
     schema.openingHoursSpecification = business.hours.map((h) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.time.split("-")[0]?.trim(),
-      closes: h.time.split("-")[1]?.trim(),
+      dayOfWeek: h.dayOfWeek,
+      opens: h.opens,
+      closes: h.closes,
     }));
   }
 
