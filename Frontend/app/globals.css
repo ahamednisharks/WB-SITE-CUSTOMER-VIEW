@@ -1,0 +1,550 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette drawn from the logo: gold lettering, raspberry "O", espresso black. */
+  --color-linen: #fbf3e4;
+  --color-linen-deep: #f7e4d2;
+  --color-ivory: #fffdf8;
+  --color-ink: #2a1a10;
+  --color-ink-dim: rgba(42, 26, 16, 0.68);
+  --color-ink-faint: rgba(42, 26, 16, 0.14);
+  --color-amber: #d98a24;
+  --color-amber-deep: #b0611c;
+  --color-clay: #c2255f;
+  --color-espresso: #1e1108;
+  --color-espresso-dim: rgba(251, 243, 228, 0.72);
+  --color-linen-light: #fdf5e6;
+
+  /* The "sun" colours behind every gold-to-coral gradient, glow and shadow. */
+  --color-gold: #f7c95c;
+  --color-gold-light: #f7d06a;
+  --color-orange: #f29a3d;
+  --color-coral: #ee6a55;
+
+  /* Bare "r g b" channels for see-through glows and shadows: rgb(var(--rgb-gold) / 0.3). */
+  --rgb-gold: 247 201 92;
+  --rgb-orange: 242 154 61;
+  --rgb-coral: 238 106 85;
+  --rgb-clay: 194 37 95;
+  --rgb-ink: 42 26 16;
+  --rgb-espresso: 30 17 8;
+  --rgb-wine: 90 26 58;
+
+  /* Gradients */
+  --gradient-sun: linear-gradient(115deg, var(--color-gold) 0%, var(--color-orange) 48%, var(--color-coral) 100%);
+  --gradient-text: linear-gradient(100deg, #a3510d 0%, #b81f57 100%);
+  --gradient-night: linear-gradient(135deg, #1e1108 0%, #3a1226 55%, #5a1a3a 100%);
+  --gradient-cream: linear-gradient(180deg, #fbf3e4 0%, #fae7d8 100%);
+  --gradient-blush: linear-gradient(160deg, #f8e6d3 0%, #f7d8d8 100%);
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-poppins);
+}
+
+/* Festival themes — picked by `currentTheme` in content/theme.ts, which sets
+   data-theme on <html>. Each block re-colours the tokens above; everything
+   built from them (utilities, gradients, glows) follows. The sun colours stay
+   light so the dark text on btn-sun / bg-sun stays readable. */
+:root[data-theme="eid"] {
+  /* Emerald + gold */
+  --color-linen: #f3f8f1;
+  --color-linen-deep: #e3efe4;
+  --color-linen-light: #f8fbf6;
+  --color-ivory: #fcfdf9;
+  --color-ink: #0f2a20;
+  --color-ink-dim: rgba(15, 42, 32, 0.68);
+  --color-ink-faint: rgba(15, 42, 32, 0.14);
+  --color-amber: #c9a227;
+  --color-amber-deep: #8a6d12;
+  --color-clay: #0f7a55;
+  --color-espresso: #06140f;
+  --color-espresso-dim: rgba(243, 248, 241, 0.72);
+
+  --color-gold: #f6dc8a;
+  --color-gold-light: #f8e39c;
+  --color-orange: #e6b94f;
+  --color-coral: #cf9a3c;
+
+  --rgb-gold: 246 220 138;
+  --rgb-orange: 230 185 79;
+  --rgb-coral: 207 154 60;
+  --rgb-clay: 15 122 85;
+  --rgb-ink: 15 42 32;
+  --rgb-espresso: 6 20 15;
+  --rgb-wine: 11 58 42;
+
+  --gradient-text: linear-gradient(100deg, #0b6b47 0%, #9a7614 100%);
+  --gradient-night: linear-gradient(135deg, #06140f 0%, #0b3a2a 55%, #0f5a40 100%);
+  --gradient-cream: linear-gradient(180deg, #f3f8f1 0%, #e6f1e6 100%);
+  --gradient-blush: linear-gradient(160deg, #e6f2e8 0%, #f5eed4 100%);
+}
+
+:root[data-theme="new-year"] {
+  /* Midnight navy + gold */
+  --color-linen: #f5f4fb;
+  --color-linen-deep: #e8e6f4;
+  --color-linen-light: #fafaff;
+  --color-ivory: #fdfdff;
+  --color-ink: #141a33;
+  --color-ink-dim: rgba(20, 26, 51, 0.68);
+  --color-ink-faint: rgba(20, 26, 51, 0.14);
+  --color-amber: #c9a24a;
+  --color-amber-deep: #94742a;
+  --color-clay: #4b52c9;
+  --color-espresso: #0a0e22;
+  --color-espresso-dim: rgba(245, 244, 251, 0.72);
+
+  --color-gold: #f5e2a8;
+  --color-gold-light: #f7e8b8;
+  --color-orange: #e8c066;
+  --color-coral: #d9a441;
+
+  --rgb-gold: 245 226 168;
+  --rgb-orange: 232 192 102;
+  --rgb-coral: 217 164 65;
+  --rgb-clay: 75 82 201;
+  --rgb-ink: 20 26 51;
+  --rgb-espresso: 10 14 34;
+  --rgb-wine: 42 34 102;
+
+  --gradient-text: linear-gradient(100deg, #8a6414 0%, #3a3fb0 100%);
+  --gradient-night: linear-gradient(135deg, #0a0e22 0%, #141c4a 55%, #2a2266 100%);
+  --gradient-cream: linear-gradient(180deg, #f5f4fb 0%, #ebe8f7 100%);
+  --gradient-blush: linear-gradient(160deg, #ece9f8 0%, #f6efdc 100%);
+}
+
+@theme inline {
+  --color-linen: var(--color-linen);
+  --color-linen-deep: var(--color-linen-deep);
+  --color-ivory: var(--color-ivory);
+  --color-ink: var(--color-ink);
+  --color-ink-dim: var(--color-ink-dim);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-amber: var(--color-amber);
+  --color-amber-deep: var(--color-amber-deep);
+  --color-clay: var(--color-clay);
+  --color-espresso: var(--color-espresso);
+  --color-espresso-dim: var(--color-espresso-dim);
+  --color-gold: var(--color-gold);
+  --color-orange: var(--color-orange);
+  --color-coral: var(--color-coral);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-slow-zoom: slow-zoom 18s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 3s ease-out infinite;
+  --animate-shine: shine 1.1s ease-out;
+  --animate-wiggle: wiggle 0.7s ease-in-out;
+  --animate-bar-shine: bar-shine 7s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 3.2s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.6s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-intro-aura: intro-aura 0.6s ease-out both;
+  --animate-intro-logo: intro-logo 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  --animate-intro-ring: intro-ring 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+  --animate-intro-shine: intro-shine 0.9s ease-in-out 1s both;
+  --animate-intro-tagline: intro-tagline 0.7s ease-out 0.95s both;
+  --animate-intro-stage-out: intro-stage-out 0.4s ease-in 1.85s both;
+  --animate-intro-door-up: intro-door-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
+  --animate-intro-door-down: intro-door-down 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2s both;
+  --animate-intro-root: intro-root 2.75s linear forwards;
+  --animate-lantern-swing: lantern-swing 5s ease-in-out infinite;
+  --animate-confetti-fall: confetti-fall 9s linear infinite;
+  --animate-confetti-flutter: confetti-flutter 2.4s ease-in-out infinite;
+  --animate-bulb-glow: bulb-glow 1.65s ease-in-out infinite;
+}
+
+/* Festival decorations (components/visual/FestiveDecor.tsx, LightString.tsx). */
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lantern-swing {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
+/* Put on a full-height column whose confetti piece sits at its bottom edge:
+   moving the column from -100% to 0 carries the piece from the top of the
+   section to the bottom, using only a transform. */
+@keyframes confetti-fall {
+  0% {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-flutter {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 10px 0;
+    rotate: 200deg;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Intro splash (components/layout/IntroSplash.tsx) — a single CSS timeline of ~2.75s:
+   glow + logo + ring + tagline come in (0–1.6s), the logo lifts away (1.85s), then
+   the two "doors" part to reveal the page (2.0–2.75s). The big surfaces only animate
+   transform/opacity so it stays smooth on low-end phones. If you change a delay or
+   duration in the `--animate-intro-*` tokens above, keep REMOVE_AFTER_MS in sync. */
+@keyframes intro-aura {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+/* The ring is a <circle pathLength="1">, so 1 = the whole circumference. */
+@keyframes intro-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A light band crosses the logo once (see `mix-blend-mode` on the band: only the gold lettering lights up). */
+@keyframes intro-shine {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 320% 0;
+  }
+}
+
+@keyframes intro-tagline {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes intro-stage-out {
+  to {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
+@keyframes intro-door-up {
+  to {
+    translate: 0 -101%;
+  }
+}
+
+@keyframes intro-door-down {
+  to {
+    translate: 0 101%;
+  }
+}
+
+/* Once the timeline is over the overlay stops existing for pointer/keyboard purposes,
+   even if the script that removes it from the DOM never runs. */
+@keyframes intro-root {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Lets the gradient border's angle be animated (see `border-spin`). */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Offer banner: a light streak crosses the bar, then rests for most of the cycle. */
+@keyframes bar-shine {
+  0% {
+    translate: -140% 0;
+  }
+  32%,
+  100% {
+    translate: 620% 0;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgb(var(--rgb-gold) / 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgb(var(--rgb-gold) / 0.55));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.18;
+    rotate: 18deg;
+  }
+}
+
+/* A soft highlight that sweeps once across an element (menu category rows). */
+@keyframes shine {
+  0% {
+    translate: -120% 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    translate: 480% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -12deg;
+  }
+  45% {
+    rotate: 9deg;
+  }
+  70% {
+    rotate: -5deg;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-14px, 16px);
+  }
+}
+
+@keyframes slow-zoom {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 15px 30px -10px rgb(var(--rgb-ink) / 0.5), 0 0 0 0 rgb(var(--rgb-orange) / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 15px 30px -10px rgb(var(--rgb-ink) / 0.5), 0 0 0 16px rgb(var(--rgb-orange) / 0);
+  }
+}
+
+/* Gradient surfaces */
+@utility bg-sun {
+  background-image: var(--gradient-sun);
+}
+
+@utility bg-night {
+  background-image: var(--gradient-night);
+}
+
+/* Same as bg-night, but the gradient drifts very slowly. */
+@utility bg-night-drift {
+  background-image: var(--gradient-night);
+  background-size: 180% 180%;
+  animation: gradient-drift 22s ease-in-out infinite;
+}
+
+@utility bg-cream {
+  background-image: var(--gradient-cream);
+}
+
+@utility bg-blush {
+  background-image: var(--gradient-blush);
+}
+
+@utility bg-hero {
+  background-image:
+    radial-gradient(48rem 26rem at 90% 24%, rgb(var(--rgb-gold) / 0.3), transparent 65%),
+    radial-gradient(40rem 24rem at -4% 78%, rgb(var(--rgb-coral) / 0.13), transparent 65%),
+    linear-gradient(180deg, var(--color-linen-light) 0%, var(--color-linen) 100%);
+}
+
+/* Gradient text — the dark-ended one for light backgrounds, the bright one for dark. */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-light {
+  background-image: var(--gradient-sun);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient that travels around the edge of an element — put it on a wrapper with a little padding. */
+@utility border-spin {
+  background-image: conic-gradient(from var(--angle, 0deg), var(--color-gold), var(--color-coral), var(--color-clay), var(--color-gold));
+  animation: spin-angle 7s linear infinite;
+}
+
+/* Primary button: sunset gradient that slides and lifts slightly on hover. */
+@utility btn-sun {
+  background-image: var(--gradient-sun);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  color: var(--color-espresso);
+  transition:
+    background-position 500ms ease,
+    transform 300ms ease,
+    box-shadow 300ms ease;
+
+  &:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -14px rgb(var(--rgb-coral) / 0.7);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-linen);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-linen);
+  color: var(--color-ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* The page behind an open cart panel stays put. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+/* Layered so Tailwind utilities (also layered) can still win the cascade —
+   unlayered rules would beat them regardless of specificity and silently
+   block any component from overriding color/font-weight/etc. per element. */
+@layer base {
+  a {
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Global motion safety net: any animation/transition not already gated by
+   JS-level reduced-motion checks is neutralized here too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

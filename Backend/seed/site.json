@@ -1,0 +1,273 @@
+{
+  "categories": [
+    {
+      "id": "cakes",
+      "title": "Cakes",
+      "description": "Celebration and everyday cakes, made to order.",
+      "icon": "cake",
+      "badge": null,
+      "items": [
+        {
+          "id": "white-forest",
+          "name": "White Forest",
+          "price": 650,
+          "unit": null,
+          "image": "/images/white-forest-cake.webp"
+        },
+        {
+          "id": "red-velvet",
+          "name": "Red Velvet",
+          "price": 700,
+          "unit": null,
+          "image": "/images/redVelvat.png"
+        },
+        {
+          "id": "black-forest",
+          "name": "Black Forest",
+          "price": 600,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "butterscotch",
+          "name": "Butterscotch",
+          "price": 380,
+          "unit": null,
+          "image": "/images/butterscotch.jpeg"
+        },
+        {
+          "id": "vanilla",
+          "name": "Vanilla",
+          "price": 360,
+          "unit": null,
+          "image": "/images/vanilla-cake.jpeg"
+        },
+        {
+          "id": "strawberry",
+          "name": "Strawberry",
+          "price": 360,
+          "unit": null,
+          "image": "/images/strawberry-cake.jpeg"
+        },
+        {
+          "id": "plain-cake",
+          "name": "Plain Cake",
+          "price": 10,
+          "unit": "pc",
+          "image": "/images/plain-cake.jpeg"
+        },
+        {
+          "id": "pudding-cake",
+          "name": "Pudding Cake",
+          "price": 10,
+          "unit": "pc",
+          "image": null
+        },
+        {
+          "id": "fruit-cake",
+          "name": "Fruit Cake",
+          "price": 12,
+          "unit": "pc",
+          "image": "/images/fruit-cake.png"
+        },
+        {
+          "id": "plum-cake",
+          "name": "Plum Cake",
+          "price": 15,
+          "unit": "pc",
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "sweets",
+      "title": "Sweets & Kaaram",
+      "description": "Traditional sweets and spiced snacks, done the classic way.",
+      "icon": "snack",
+      "badge": {
+        "image": "/images/halal-tag.png",
+        "label": "Halal"
+      },
+      "items": [
+        {
+          "id": "egg-puffs",
+          "name": "Egg Puffs",
+          "price": 15,
+          "unit": null,
+          "image": "/images/egg-puffs.jpeg"
+        },
+        {
+          "id": "veg-puffs",
+          "name": "Veg Puffs",
+          "price": 15,
+          "unit": null,
+          "image": "/images/veg-puffs.jpeg"
+        },
+        {
+          "id": "chicken-samosa",
+          "name": "Chicken Samosa",
+          "price": 15,
+          "unit": null,
+          "image": "/images/chicken-samosa.jpeg"
+        },
+        {
+          "id": "egg-sandwich",
+          "name": "Egg Sandwich",
+          "price": 20,
+          "unit": null,
+          "image": "/images/egg-sandwich.jpeg"
+        },
+        {
+          "id": "chicken-sandwich",
+          "name": "Chicken Sandwich",
+          "price": 20,
+          "unit": null,
+          "image": "/images/chicken-sandwich.jpeg"
+        },
+        {
+          "id": "mini-pizza",
+          "name": "Mini Pizza",
+          "price": 20,
+          "unit": null,
+          "image": "/images/mini-pizza.jpeg"
+        },
+        {
+          "id": "chicken-roll",
+          "name": "Chicken Roll",
+          "price": 20,
+          "unit": null,
+          "image": "/images/chicken-roll.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "tea-coffee",
+      "title": "Tea & Coffee",
+      "description": "The daily cup and the rest of the drinks counter — hot, strong, and ready when you are.",
+      "icon": "cup",
+      "badge": null,
+      "items": [
+        {
+          "id": "tea",
+          "name": "Tea (Masala Chai)",
+          "price": 10,
+          "unit": null,
+          "image": "/images/masala-tea.jpeg"
+        },
+        {
+          "id": "ginger-tea",
+          "name": "Ginger Tea",
+          "price": 10,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "lemon-tea",
+          "name": "Lemon Tea",
+          "price": 10,
+          "unit": null,
+          "image": "/images/lemon-tea.jpeg"
+        },
+        {
+          "id": "green-tea",
+          "name": "Green Tea",
+          "price": 10,
+          "unit": null,
+          "image": "/images/green-tea.jpeg"
+        },
+        {
+          "id": "coffee",
+          "name": "Coffee",
+          "price": 10,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "coffee-nescafe",
+          "name": "Coffee (Nescafe)",
+          "price": 10,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "sukku-coffee",
+          "name": "Sukku Coffee",
+          "price": 10,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "karupatti-coffee",
+          "name": "Karupatti Coffee",
+          "price": 15,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "badam-milk",
+          "name": "Badam Milk",
+          "price": 15,
+          "unit": null,
+          "image": "/images/badam-milk.jpeg"
+        },
+        {
+          "id": "boost",
+          "name": "Boost",
+          "price": 15,
+          "unit": null,
+          "image": null
+        },
+        {
+          "id": "horlicks",
+          "name": "Horlicks",
+          "price": 15,
+          "unit": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "ice-cream",
+      "title": "Ice Cream",
+      "description": "Cool treats for the Kadayanallur afternoon heat.",
+      "icon": "ice-cream",
+      "badge": null,
+      "items": []
+    },
+    {
+      "id": "shawarma",
+      "title": "Shawarma",
+      "description": "The quick-eats side of the menu, wrapped fresh to order.",
+      "icon": "wrap",
+      "badge": null,
+      "items": []
+    }
+  ],
+  "highlights": [
+    "red-velvet",
+    "white-forest",
+    "egg-puffs",
+    "chicken-roll",
+    "karupatti-coffee",
+    "badam-milk"
+  ],
+  "mainOffer": {
+    "badge": "Weekend Offer",
+    "item": "Shawarma",
+    "schedule": "Every Saturday & Sunday",
+    "scheduleShort": "Sat & Sun",
+    "days": [
+      "Sat",
+      "Sun"
+    ],
+    "condition": "Only for our Instagram followers",
+    "ctaLabel": "Follow",
+    "categoryId": "shawarma",
+    "price": 20
+  },
+  "studentOffer": {
+    "item": "Tea",
+    "audience": "School students",
+    "price": 7
+  }
+}
