@@ -63,13 +63,17 @@ type ApiSite = {
 
 const API_URL = process.env.API_URL ?? "http://localhost:4000";
 
+/** Photos uploaded in the admin panel are served by the API; the rest are in this site's public folder. */
+const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? API_URL;
+const imageUrl = (image: string) => (image.startsWith("/uploads/") ? PUBLIC_API_URL + image : image);
+
 function toItem(item: ApiItem): MenuItem {
   return {
     id: item.id,
     name: item.name,
     price: item.price === null ? undefined : formatPrice(item.price, item.unit),
     amount: item.price ?? undefined,
-    image: item.image ?? undefined,
+    image: item.image ? imageUrl(item.image) : undefined,
   };
 }
 

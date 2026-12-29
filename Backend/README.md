@@ -15,7 +15,7 @@ npm run db:setup   # creates the database and tables, loads the starting menu
 npm run dev        # http://localhost:4000
 ```
 
-`db:setup` is safe to run again. It applies new files in `migrations/` and never overwrites menu data.
+`db:setup` is safe to run again. It applies new files in `migrations/` and never overwrites menu data. The API also applies new migrations each time it starts.
 
 ## Changing the menu
 
@@ -37,11 +37,34 @@ With `npm run dev` running in `Frontend`, refresh the page to see the change. Th
 |---|---|
 | `GET /api/site` | Active categories with available items, favourites, and active offers |
 | `GET /api/health` | `{"status":"ok"}` when the database is reachable |
+| `POST /api/auth/login` | Creates or refreshes the customer: `{ customer, isNew }` |
+| `GET /api/me` | The signed-in customer |
+| `PATCH /api/me` | Saves `name`, `phone` (10 digits, or `null` to remove it), or both |
+| `POST /api/me/addresses` | Saves a delivery address: `{ area, address, landmark }`, all required, 10 at most |
+| `PUT /api/me/addresses/:id` | Replaces an address |
+| `PUT /api/me/addresses/:id/default` | Makes it the default |
+| `DELETE /api/me/addresses/:id` | Removes it; if it was the default, the oldest one left takes over |
+
+Every `/api/me` endpoint answers `{ customer }`, including `addresses` with the default first.
+
+## Admin panel
+
+`../Admin-panel` uses the endpoints under `/api/admin`. It has its own login, `ADMIN_USERNAME` and `ADMIN_PASSWORD`, which has nothing to do with customer accounts. A sign-in lasts 12 hours, and changing the username or password signs everyone out. Restart the API after changing them. `ADMIN_ORIGIN` is the panel's address.
+
+Uploaded photos are saved in `uploads/` and served at `/uploads/...`. That folder is not in git, so back it up along with the database.
+
+## Sign-in
+
+The customer endpoints (`/api/auth/login` and everything under `/api/me`) need an `Authorization: Bearer <Firebase ID token>` header. The API checks the token against Google's public keys, so it needs only `FIREBASE_PROJECT_ID` and no service account key. Only Google sign-ins are accepted. While `FIREBASE_PROJECT_ID` is empty these endpoints answer 503 and the menu works as usual.
+
+`FRONTEND_ORIGIN` is the customer website allowed to call the API from a browser.
+
+A customer's phone number is an unverified contact detail. Never use it to sign someone in or to find an account.
 
 ## Other commands
 
 ```bash
-npm test           # uses a separate <database>_test database
+npm test           # uses separate databases ending in _test
 npm run typecheck
 npm run build      # compiles to dist/, then `npm start` runs it
 ```

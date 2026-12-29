@@ -1,0 +1,243 @@
+<header class="top">
+  <div>
+    <h1>Items</h1>
+    <p class="dim">Your menu, as customers see it on the website.</p>
+  </div>
+  <div class="row">
+    <button type="button" class="btn" (click)="open.set({ kind: 'category', category: null })">
+      Add category
+    </button>
+    @if (menu.categories()?.length) {
+      <button type="button" class="btn btn-primary" (click)="addItem()">
+        <app-icon name="plus" />Add item
+      </button>
+    }
+  </div>
+</header>
+
+@if (error()) {
+  <div class="error problem" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="btn btn-small" (click)="refresh()">Refresh</button>
+  </div>
+}
+
+@if (menu.categories(); as categories) {
+  <div class="tools">
+    <label class="search">
+      <app-icon name="search" />
+      <input
+        type="search"
+        placeholder="Search items"
+        aria-label="Search items"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+      />
+    </label>
+    <div class="filters" role="group" aria-label="Filter items">
+      @for (option of filters(); track option.key) {
+        <button
+          type="button"
+          [attr.aria-pressed]="filter() === option.key"
+          (click)="filter.set(option.key)"
+        >
+          {{ option.label }} <span>{{ option.count }}</span>
+        </button>
+      }
+    </div>
+    <button
+      type="button"
+      class="btn arrange"
+      [class.on]="arranging()"
+      [attr.aria-pressed]="arranging()"
+      (click)="toggleArranging()"
+    >
+      <app-icon name="arrange" />{{ arranging() ? 'Done' : 'Arrange' }}
+    </button>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Categories">
+    <button type="button" [attr.aria-pressed]="!selected()" (click)="selected.set(null)">
+      All
+    </button>
+    @for (category of categories; track category.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="selected() === category.id"
+        (click)="selected.set(category.id)"
+      >
+        <app-icon [name]="category.icon" />{{ category.title }}
+      </button>
+    }
+  </div>
+
+  @for (category of shown(); track category.id) {
+    <section [attr.aria-labelledby]="'category-' + category.id">
+      <div class="category">
+        <div>
+          <h2 [id]="'category-' + category.id">
+            {{ category.title }}
+            @if (!category.isActive) {
+              <span class="tag">Hidden from website</span>
+            }
+          </h2>
+          <p class="dim">{{ category.description }}</p>
+        </div>
+        <div class="row">
+          @if (arranging()) {
+            <button
+              type="button"
+              class="icon-btn"
+              [disabled]="busy() || categories[0].id === category.id"
+              [attr.aria-label]="'Move ' + category.title + ' up'"
+              (click)="moveCategory(category, -1)"
+            >
+              <app-icon name="up" />
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              [disabled]="busy() || categories[categories.length - 1].id === category.id"
+              [attr.aria-label]="'Move ' + category.title + ' down'"
+              (click)="moveCategory(category, 1)"
+            >
+              <app-icon name="down" />
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-small"
+              [attr.aria-label]="'Edit category ' + category.title"
+              (click)="open.set({ kind: 'category', category: original(category.id) })"
+            >
+              Edit category
+            </button>
+          }
+        </div>
+      </div>
+
+      <ul>
+        @for (item of category.items; track item.id; let first = $first; let last = $last) {
+          <li [class.off]="!item.isAvailable">
+            <div class="photo">
+              @if (item.image && !broken().has(item.image)) {
+                <img
+                  [src]="photoUrl(item.image)"
+                  alt=""
+                  loading="lazy"
+                  (error)="markBroken(item.image)"
+                />
+              } @else {
+                <span class="no-photo"
+                  ><app-icon [name]="category.icon" />{{
+                    item.image ? 'Photo missing' : 'No photo'
+                  }}</span
+                >
+              }
+            </div>
+            <button
+              type="button"
+              class="star"
+              [class.on]="item.isFavourite"
+              [disabled]="saving().has(item.id)"
+              [attr.aria-pressed]="item.isFavourite"
+              [attr.aria-label]="'Favourite: ' + item.name"
+              title="Show under “A few favourites”"
+              (click)="toggleFavourite(item)"
+            >
+              <app-icon name="star" />
+            </button>
+            <div class="info">
+              <h3>{{ item.name }}</h3>
+              <p [class.dim]="item.price === null">{{ price(item) }}</p>
+            </div>
+            <div class="actions">
+              @if (arranging()) {
+                <button
+                  type="button"
+                  class="icon-btn"
+                  [disabled]="busy() || first"
+                  [attr.aria-label]="'Move ' + item.name + ' earlier'"
+                  (click)="moveItem(category, item, -1)"
+                >
+                  <app-icon name="left" />
+                </button>
+                <span class="dim">Move</span>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  [disabled]="busy() || last"
+                  [attr.aria-label]="'Move ' + item.name + ' later'"
+                  (click)="moveItem(category, item, 1)"
+                >
+                  <app-icon name="right" />
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="switch"
+                  role="switch"
+                  [disabled]="saving().has(item.id)"
+                  [attr.aria-checked]="item.isAvailable"
+                  [attr.aria-label]="'Show ' + item.name + ' on the website'"
+                  (click)="toggleItem(item)"
+                ></button>
+                <span class="dim state">{{ item.isAvailable ? 'On website' : 'Hidden' }}</span>
+                <button
+                  type="button"
+                  class="icon-btn edit"
+                  [attr.aria-label]="'Edit ' + item.name"
+                  title="Edit"
+                  (click)="open.set({ kind: 'item', item, categoryId: category.id })"
+                >
+                  <app-icon name="edit" />
+                </button>
+              }
+            </div>
+          </li>
+        }
+        @if (!arranging() && !narrowed()) {
+          <li class="add">
+            <button
+              type="button"
+              [attr.aria-label]="'Add item to ' + category.title"
+              (click)="open.set({ kind: 'item', item: null, categoryId: category.id })"
+            >
+              <app-icon name="plus" />Add item
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  } @empty {
+    <div class="empty">
+      @if (categories.length) {
+        <p>No items match.</p>
+        <button type="button" class="btn" (click)="clearFilters()">Show all items</button>
+      } @else {
+        <p>Your menu is empty. Add a category to begin.</p>
+      }
+    </div>
+  }
+} @else if (!error()) {
+  <p class="dim" role="status">Loading the menu…</p>
+}
+
+<p class="toast" role="status" [class.show]="toast()">{{ toast() }}</p>
+
+@let dialog = open();
+@if (dialog && dialog.kind === 'item') {
+  <app-item-dialog
+    [item]="dialog.item"
+    [categoryId]="dialog.categoryId"
+    [categories]="menu.categories() ?? []"
+    (saved)="notify($event)"
+    (closed)="open.set(null)"
+  />
+} @else if (dialog && dialog.kind === 'category') {
+  <app-category-dialog
+    [category]="dialog.category"
+    (saved)="notify($event)"
+    (closed)="open.set(null)"
+  />
+}

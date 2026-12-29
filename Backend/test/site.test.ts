@@ -22,7 +22,7 @@ before(async () => {
   await ensureDatabase(testUrl.toString());
   pool = new pg.Pool({ connectionString: testUrl.toString() });
   await migrate(pool);
-  server = createApp(pool).listen(0);
+  server = createApp(pool, { verifyToken: null, frontendOrigin: "http://localhost:3000" }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   base = `http://localhost:${(server.address() as AddressInfo).port}`;
 });

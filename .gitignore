@@ -41,6 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# photos uploaded through the admin panel
+Backend/uploads/
+
 # local files
 .claude/
 *.zip

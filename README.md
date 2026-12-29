@@ -2,8 +2,9 @@
 
 ```
 WB-site
-├── Frontend   Next.js website (static export)
-└── Backend    Express + PostgreSQL API for the menu and offers
+├── Frontend      Next.js website (static export)
+├── Admin-panel   Angular panel for managing the menu
+└── Backend       Express + PostgreSQL API for both
 ```
 
 ## Run it
@@ -20,5 +21,7 @@ cd Frontend
 npm install
 npm run dev        # http://localhost:3000
 ```
+
+The admin panel runs at http://localhost:4200; see [Admin-panel/README.md](Admin-panel/README.md).
 
 Netlify settings are in `netlify.toml`, which builds from `Frontend`. The build needs `API_URL`; see [Frontend/README.md](Frontend/README.md).

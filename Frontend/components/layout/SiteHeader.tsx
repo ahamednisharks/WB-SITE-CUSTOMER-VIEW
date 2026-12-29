@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AccountButton } from "@/components/account/AccountButton";
 import { CartButton } from "@/components/cart/CartButton";
 import { InstagramIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 import { business } from "@/content/site-content";
@@ -81,7 +82,7 @@ export function SiteHeader({ menuItems }: { menuItems: MenuItem[] }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           {/* No room for this beside the cart on small screens; the floating WhatsApp button covers it there. */}
           <a
             href="#visit"
@@ -89,6 +90,7 @@ export function SiteHeader({ menuItems }: { menuItems: MenuItem[] }) {
           >
             Order on WhatsApp
           </a>
+          <AccountButton />
           <CartButton menuItems={menuItems} />
         </div>
       </div>
