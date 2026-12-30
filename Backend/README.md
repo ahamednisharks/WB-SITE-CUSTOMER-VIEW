@@ -44,8 +44,16 @@ With `npm run dev` running in `Frontend`, refresh the page to see the change. Th
 | `PUT /api/me/addresses/:id` | Replaces an address |
 | `PUT /api/me/addresses/:id/default` | Makes it the default |
 | `DELETE /api/me/addresses/:id` | Removes it; if it was the default, the oldest one left takes over |
+| `GET /api/me/orders` | The customer's own orders, newest first, 50 at a time: `{ orders, hasMore }`. `?before=<order number>` gives the next page |
+| `POST /api/me/orders` | Saves an order: `{ requestId, addressId, items: [{ id, quantity }] }`. Answers `{ order }` |
 
-Every `/api/me` endpoint answers `{ customer }`, including `addresses` with the default first.
+The other `/api/me` endpoints answer `{ customer }`, including `addresses` with the default first.
+
+## Orders
+
+An order is saved in `orders` and `order_items` with a copy of the customer's details and the item names and prices, so later changes never alter it. Prices come from the database, not from the website. `requestId` is a random ID the website makes for each order; sending the same one again returns the saved order instead of a second one.
+
+Each order has a `status`: `new`, then `confirmed` or `rejected` from the admin panel (`PATCH /api/admin/orders/:id`). A confirmed order can still be rejected, but a rejected one stays rejected.
 
 ## Admin panel
 

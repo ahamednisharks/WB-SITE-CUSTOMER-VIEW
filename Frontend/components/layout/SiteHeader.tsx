@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AccountButton } from "@/components/account/AccountButton";
 import { CartButton } from "@/components/cart/CartButton";
@@ -8,10 +9,10 @@ import { business } from "@/content/site-content";
 import type { MenuItem } from "@/lib/site-data";
 
 const NAV_LINKS = [
-  { label: "Menu", href: "#showcase" },
-  { label: "Custom Cakes", href: "#custom-cakes" },
-  { label: "Story", href: "#story" },
-  { label: "Visit", href: "#visit" },
+  { label: "Menu", href: "/#showcase" },
+  { label: "Custom Cakes", href: "/#custom-cakes" },
+  { label: "Story", href: "/#story" },
+  { label: "Visit", href: "/#visit" },
 ];
 
 function UtilityBar() {
@@ -68,28 +69,28 @@ export function SiteHeader({ menuItems }: { menuItems: MenuItem[] }) {
       <UtilityBar />
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="flex items-center gap-3 font-display text-lg tracking-wide text-ink">
+        <Link href="/#top" className="flex items-center gap-3 font-display text-lg tracking-wide text-ink">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, no next/image optimizer */}
           <img src={business.logo} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
           {business.name}
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-ink-dim sm:flex">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="transition-colors hover:text-amber-deep">
+            <Link key={link.href} href={link.href} className="transition-colors hover:text-amber-deep">
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2.5 sm:gap-4">
           {/* No room for this beside the cart on small screens; the floating WhatsApp button covers it there. */}
-          <a
-            href="#visit"
+          <Link
+            href="/#visit"
             className="btn-sun hidden rounded-full px-4 py-2 text-sm font-semibold tracking-wide lg:block"
           >
             Order on WhatsApp
-          </a>
+          </Link>
           <AccountButton />
           <CartButton menuItems={menuItems} />
         </div>

@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { business, footer } from "@/content/site-content";
 
 const QUICK_LINKS = [
-  { label: "Menu", href: "#showcase" },
-  { label: "Custom Cakes", href: "#custom-cakes" },
-  { label: "Our Story", href: "#story" },
-  { label: "Visit", href: "#visit" },
+  { label: "Menu", href: "/#showcase" },
+  { label: "Custom Cakes", href: "/#custom-cakes" },
+  { label: "Our Story", href: "/#story" },
+  { label: "Visit", href: "/#visit" },
 ];
 
 export function Footer() {
@@ -23,9 +24,9 @@ export function Footer() {
           <ul className="mt-3 flex flex-col gap-2 text-sm text-espresso-dim">
             {QUICK_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-amber">
+                <Link href={link.href} className="transition-colors hover:text-amber">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

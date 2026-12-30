@@ -1,0 +1,106 @@
+<header class="top">
+  <div>
+    <h1>Orders</h1>
+    <p class="dim">Orders placed on the website, newest first.</p>
+  </div>
+  <button type="button" class="btn" [disabled]="busy()" (click)="load()">Refresh</button>
+</header>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (orders(); as list) {
+  <ul>
+    @for (order of list; track order.id) {
+      <li>
+        <div class="head">
+          <h2>Order #{{ order.id }}</h2>
+          <span class="status" [class]="order.status">{{ labels[order.status] }}</span>
+          <time class="dim" [attr.datetime]="order.createdAt">{{
+            order.createdAt | date: 'd MMM y, h:mm a'
+          }}</time>
+        </div>
+
+        <div class="customer">
+          <strong>{{ order.name }}</strong>
+          <a [href]="'tel:+91' + order.phone">+91 {{ order.phone }}</a>
+          <p>{{ order.address }}, {{ order.area }}</p>
+          <p class="dim">Landmark: {{ order.landmark }}</p>
+        </div>
+
+        <table>
+          <caption>
+            Items in order #{{
+              order.id
+            }}
+          </caption>
+          <tbody>
+            @for (item of order.items; track $index) {
+              <tr>
+                <td class="quantity">{{ item.quantity }} ×</td>
+                <td>{{ item.name }}</td>
+                <td class="amount">
+                  {{ item.price === null ? 'Ask for price' : rupees(item.price * item.quantity) }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <div class="total">
+          <span>
+            Total
+            @if (needsPrice(order)) {
+              <small class="dim">without items that need a price</small>
+            }
+          </span>
+          <strong>{{ rupees(order.total) }}</strong>
+        </div>
+
+        @if (failed()?.id === order.id) {
+          <p class="error" role="alert">{{ failed()!.message }}</p>
+        }
+
+        <div class="actions">
+          @if (order.status !== 'rejected') {
+            <button
+              type="button"
+              class="btn reject"
+              [disabled]="busy()"
+              [attr.aria-label]="'Reject order #' + order.id"
+              (click)="decide(order, 'rejected')"
+            >
+              Reject
+            </button>
+          }
+          @if (order.status === 'new') {
+            <button
+              type="button"
+              class="btn btn-primary confirm"
+              [disabled]="busy()"
+              [attr.aria-label]="'Confirm order #' + order.id"
+              (click)="decide(order, 'confirmed')"
+            >
+              Confirm
+            </button>
+          } @else {
+            <a class="btn tell" [href]="whatsapp(order)" target="_blank" rel="noreferrer">
+              Tell customer on WhatsApp
+            </a>
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="empty dim">No orders yet. New ones from the website will show here.</li>
+    }
+  </ul>
+
+  @if (hasMore()) {
+    <button type="button" class="btn more" [disabled]="busy()" (click)="load(true)">
+      Show older orders
+    </button>
+  }
+} @else if (busy()) {
+  <p class="dim" role="status">Loading orders…</p>
+}

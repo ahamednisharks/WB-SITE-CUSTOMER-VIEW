@@ -91,7 +91,7 @@ class ApiError extends Error {
 }
 
 /** Calls the API as the signed-in customer. */
-async function callApi<T>(method: string, path: string, body?: unknown): Promise<T> {
+export async function callApi<T>(method: string, path: string, body?: unknown): Promise<T> {
   const token = await (await loadFirebase()).auth.currentUser?.getIdToken();
   if (!token) throw new ApiError(401);
   const response = await fetch(API_URL + path, {
@@ -202,6 +202,14 @@ export function parseMobile(input: string): string | null {
 /** True once we know who an order is for and where it goes. */
 export const hasOrderDetails = ({ name, phone, addresses }: Customer) => Boolean(name && phone && addresses?.length);
 
+/** Turns a failed callApi() into an error whose message can be shown. `fallback` is for when the API gave no reason. */
+export function readableError(error: unknown, fallback: string): AuthError {
+  if (error instanceof ApiError && error.status === 401) return new AuthError("Please sign out and sign in again.");
+  if (error instanceof ApiError && error.status < 500 && error.reason) return new AuthError(error.reason);
+  console.error(error);
+  return new AuthError(fallback);
+}
+
 /** Changes the account. The API answers with the whole customer, which every component then sees. */
 async function change(method: string, path: string, body?: unknown): Promise<Customer> {
   try {
@@ -209,10 +217,7 @@ async function change(method: string, path: string, body?: unknown): Promise<Cus
     setState({ status: "signed-in", customer });
     return customer;
   } catch (error) {
-    if (error instanceof ApiError && error.status === 401) throw new AuthError("Please sign out and sign in again.");
-    if (error instanceof ApiError && error.status < 500 && error.reason) throw new AuthError(error.reason);
-    console.error(error);
-    throw new AuthError("Could not save that. Check your connection and try again.");
+    throw readableError(error, "Could not save that. Check your connection and try again.");
   }
 }
 

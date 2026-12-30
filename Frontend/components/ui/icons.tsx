@@ -246,6 +246,15 @@ export function UserIcon({ className }: IconProps) {
   );
 }
 
+/** Utility: orders */
+export function ReceiptIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3ZM9 8h6M9 12h6" />
+    </svg>
+  );
+}
+
 /** Google's "G", in its required colours */
 export function GoogleIcon({ className }: IconProps) {
   return (

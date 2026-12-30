@@ -3,7 +3,7 @@
 ```
 WB-site
 ├── Frontend      Next.js website (static export)
-├── Admin-panel   Angular panel for managing the menu
+├── Admin-panel   Angular panel for the menu and orders
 └── Backend       Express + PostgreSQL API for both
 ```
 

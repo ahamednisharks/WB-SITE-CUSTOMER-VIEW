@@ -88,6 +88,8 @@ test("every endpoint needs a signed-in admin", async () => {
     ["GET", "/me"],
     ["POST", "/logout"],
     ["GET", "/menu"],
+    ["GET", "/orders"],
+    ["PATCH", "/orders/1"],
     ["POST", "/items"],
     ["PATCH", "/items/tea"],
     ["POST", "/categories"],

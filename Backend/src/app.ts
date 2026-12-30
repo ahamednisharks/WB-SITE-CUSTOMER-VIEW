@@ -15,6 +15,7 @@ import {
   type Customer,
 } from "./customers.js";
 import { HttpError } from "./http-error.js";
+import { listCustomerOrders, placeOrder, readOrder } from "./orders.js";
 import { getSiteData } from "./site.js";
 
 export type AppOptions = {
@@ -99,6 +100,17 @@ export function createApp(pool: pg.Pool, { verifyToken, frontendOrigin, admin }:
 
   app.delete("/api/me/addresses/:id", signedIn, async (req, res) => {
     sendCustomer(res, await deleteAddress(pool, identityOf(res).uid, addressId(req.params.id)));
+  });
+
+  app.get("/api/me/orders", signedIn, async (req, res) => {
+    res.json(await listCustomerOrders(pool, identityOf(res).uid, req.query.before));
+  });
+
+  // A full cart is larger than the other requests.
+  app.post("/api/me/orders", signedIn, express.json({ limit: "50kb" }), async (req, res) => {
+    const order = await placeOrder(pool, identityOf(res).uid, readOrder(req.body));
+    if (order) res.json({ order });
+    else res.status(404).json({ error: "No account yet" });
   });
 
   if (admin) {

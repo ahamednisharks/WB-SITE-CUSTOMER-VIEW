@@ -1,5 +1,6 @@
 import express from "express";
 import type pg from "pg";
+import { decideOrder, listOrders, readDecision } from "../orders.js";
 import {
   addCategory,
   addItem,
@@ -52,6 +53,14 @@ export function createAdminRouter(pool: pg.Pool, { login, uploadsDir }: AdminOpt
 
   router.get("/menu", async (_req, res) => {
     res.json({ categories: await getMenu(pool) });
+  });
+
+  router.get("/orders", async (req, res) => {
+    res.json(await listOrders(pool, req.query.before));
+  });
+
+  router.patch("/orders/:id", async (req, res) => {
+    res.json({ order: await decideOrder(pool, req.params.id, readDecision(req.body)) });
   });
 
   router.post("/items", async (req, res) => {

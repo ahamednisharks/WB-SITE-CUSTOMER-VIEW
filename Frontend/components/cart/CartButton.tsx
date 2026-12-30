@@ -1,44 +1,45 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useSignInLoader } from "@/components/account/SignIn";
 import { Checkout } from "@/components/cart/Checkout";
+import { OrderPlaced } from "@/components/cart/OrderPlaced";
 import { QuantityControl } from "@/components/cart/QuantityControl";
 import { CakeIcon, CartIcon, TrashIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { SidePanel } from "@/components/ui/SidePanel";
 import { business } from "@/content/site-content";
-import { authEnabled, type Address, type Customer } from "@/lib/auth";
+import { authEnabled } from "@/lib/auth";
 import { clearCart, removeFromCart, useCart } from "@/lib/cart";
+import { placeOrder, type Order } from "@/lib/orders";
 import { formatPrice } from "@/lib/price";
 import type { MenuItem } from "@/lib/site-data";
 
-type CartLine = { item: MenuItem; quantity: number };
-
-type DeliverTo = { customer: Customer; address: Address };
+/** A saved order, or only the cart's items when there is no sign-in. */
+type Message = Pick<Order, "items" | "total"> & Partial<Order>;
 
 const orderButton = "btn-sun mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-base font-semibold";
 
-function orderMessage(lines: CartLine[], total: number, deliverTo?: DeliverTo) {
-  return [
+function whatsappHref({ items, total, ...order }: Message) {
+  const message = [
     business.whatsappMessage,
+    ...(order.id ? [`Order #${order.id}`] : []),
     "",
-    ...lines.map(({ item, quantity }) => {
-      const price = item.amount === undefined ? "price?" : formatPrice(item.amount * quantity);
-      return `${quantity} x ${item.name} - ${price}`;
-    }),
+    ...items.map(({ name, price, quantity }) => `${quantity} x ${name} - ${price === null ? "price?" : formatPrice(price * quantity)}`),
     "",
     `Total: ${formatPrice(total)}`,
-    ...(deliverTo
+    ...(order.id
       ? [
           "",
-          `Name: ${deliverTo.customer.name}`,
-          `Phone: +91 ${deliverTo.customer.phone}`,
-          `Area: ${deliverTo.address.area}`,
-          `Address: ${deliverTo.address.address}`,
-          `Landmark: ${deliverTo.address.landmark}`,
+          `Name: ${order.name}`,
+          `Phone: +91 ${order.phone}`,
+          `Area: ${order.area}`,
+          `Address: ${order.address}`,
+          `Landmark: ${order.landmark}`,
         ]
       : []),
   ].join("\n");
+  return `https://wa.me/${business.whatsappE164}?text=${encodeURIComponent(message)}`;
 }
 
 /** The header's cart icon with its item count, and the panel it opens on the right. */
@@ -46,6 +47,7 @@ export function CartButton({ menuItems }: { menuItems: MenuItem[] }) {
   const cart = useCart();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [checkingOut, setCheckingOut] = useState(false);
+  const [placed, setPlaced] = useState<{ order: Order; shownTotal: number } | null>(null);
   const signInLoader = useSignInLoader();
 
   // Items since taken off the menu simply drop out.
@@ -53,19 +55,31 @@ export function CartButton({ menuItems }: { menuItems: MenuItem[] }) {
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   const total = lines.reduce((sum, { item, quantity }) => sum + (item.amount ?? 0) * quantity, 0);
   const close = () => dialogRef.current?.close();
-  const orderHref = (deliverTo?: DeliverTo) =>
-    `https://wa.me/${business.whatsappE164}?text=${encodeURIComponent(orderMessage(lines, total, deliverTo))}`;
 
-  function placeOrder() {
+  function open() {
+    // They have started another order since the last one.
+    if (count > 0) setPlaced(null);
+    dialogRef.current?.showModal();
+  }
+
+  function startCheckout() {
     setCheckingOut(true);
     signInLoader.load();
+  }
+
+  async function submitOrder(addressId: number) {
+    const order = await placeOrder({ addressId, items: lines.map(({ item, quantity }) => ({ id: item.id, quantity })) });
+    setPlaced({ order, shownTotal: total });
+    setCheckingOut(false);
+    clearCart();
+    window.open(whatsappHref(order), "_blank", "noopener,noreferrer");
   }
 
   return (
     <>
       <button
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={open}
         aria-haspopup="dialog"
         aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
         className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-faint bg-ivory text-ink transition-colors hover:border-clay/40 hover:text-clay"
@@ -85,23 +99,25 @@ export function CartButton({ menuItems }: { menuItems: MenuItem[] }) {
         ref={dialogRef}
         id="cart"
         icon={<CartIcon className="h-6 w-6" />}
-        title={checkingOut && count > 0 ? "Place order" : "Your cart"}
-        subtitle={count === 0 ? "Nothing here yet" : `${count} ${count === 1 ? "item" : "items"}`}
+        title={placed ? "Order placed" : checkingOut && count > 0 ? "Place order" : "Your cart"}
+        subtitle={placed ? `Order #${placed.order.id}` : count === 0 ? "Nothing here yet" : `${count} ${count === 1 ? "item" : "items"}`}
         closeLabel="Close cart"
       >
-        {lines.length === 0 ? (
+        {placed ? (
+          <OrderPlaced {...placed} whatsappHref={whatsappHref(placed.order)} onClose={close} />
+        ) : lines.length === 0 ? (
           <div className="flex flex-col items-center px-6 pb-12 pt-6 text-center">
             <span className="flex h-28 w-28 items-center justify-center rounded-full bg-blush text-clay">
               <CakeIcon className="h-12 w-12" />
             </span>
             <p className="mt-5 font-display text-xl">Your cart is empty</p>
             <p className="mt-1 text-sm text-ink-dim">Add something fresh from the menu.</p>
-            <a href="#showcase" onClick={close} className="btn-sun mt-6 rounded-full px-7 py-3 text-sm font-semibold">
+            <Link href="/#showcase" onClick={close} className="btn-sun mt-6 rounded-full px-7 py-3 text-sm font-semibold">
               See the menu
-            </a>
+            </Link>
           </div>
         ) : checkingOut ? (
-          <Checkout loader={signInLoader} total={total} orderHref={orderHref} onBack={() => setCheckingOut(false)} />
+          <Checkout loader={signInLoader} total={total} onPlaceOrder={submitOrder} onBack={() => setCheckingOut(false)} />
         ) : (
           <>
             <ul className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pb-5 pt-1 sm:px-6">
@@ -165,12 +181,20 @@ export function CartButton({ menuItems }: { menuItems: MenuItem[] }) {
               </div>
               {business.whatsappE164 &&
                 (authEnabled ? (
-                  <button type="button" onClick={placeOrder} className={orderButton}>
+                  <button type="button" onClick={startCheckout} className={orderButton}>
                     Place order
                   </button>
                 ) : (
                   // Without sign-in there is nowhere to keep their details, so the bakery asks in the chat.
-                  <a href={orderHref()} target="_blank" rel="noreferrer" className={orderButton}>
+                  <a
+                    href={whatsappHref({
+                      items: lines.map(({ item, quantity }) => ({ name: item.name, price: item.amount ?? null, quantity })),
+                      total,
+                    })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={orderButton}
+                  >
                     <WhatsAppIcon className="h-5 w-5" />
                     Order on WhatsApp
                   </a>

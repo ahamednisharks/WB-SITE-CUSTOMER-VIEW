@@ -19,7 +19,7 @@ npm run lint
 
 ## Sign-in
 
-Customers can sign in with Google through Firebase. Placing an order from the cart needs it: the customer must save their name, phone number and a delivery address (area, address, landmark) before the order opens in WhatsApp. They can save several addresses, with one as the default. Copy `.env.example` to `.env.local` and fill in the Firebase web config; without it the account button is hidden and the cart opens WhatsApp directly, with no customer details. The backend needs the same project ID in its `FIREBASE_PROJECT_ID`.
+Customers can sign in with Google through Firebase. Placing an order from the cart needs it: the customer must save their name, phone number and a delivery address (area, address, landmark) before ordering. The order is saved in the backend, where the admin panel lists it, and then opens in WhatsApp. They can save several addresses, with one as the default. Their profile is at `/profile`, with pages for their details, addresses and order history. Copy `.env.example` to `.env.local` and fill in the Firebase web config; without it the account button is hidden and the cart opens WhatsApp directly, with no customer details. The backend needs the same project ID in its `FIREBASE_PROJECT_ID`.
 
 ## Deploying to Netlify
 

@@ -22,6 +22,9 @@ import { Icon } from '../shared/icon';
         <a routerLink="/items" routerLinkActive="active" ariaCurrentWhenActive="page">
           <app-icon name="items" /><span>Items</span>
         </a>
+        <a routerLink="/orders" routerLinkActive="active" ariaCurrentWhenActive="page">
+          <app-icon name="orders" /><span>Orders</span>
+        </a>
         @for (section of upcoming; track section.label) {
           <span class="soon">
             <app-icon [name]="section.icon" /><span>{{ section.label }}</span
@@ -231,7 +234,6 @@ export class Shell {
   protected readonly auth = inject(Auth);
   protected readonly siteUrl = env.siteUrl;
   protected readonly upcoming = [
-    { label: 'Orders', icon: 'orders' },
     { label: 'Offers', icon: 'offers' },
     { label: 'Customers', icon: 'customers' },
     { label: 'Settings', icon: 'settings' },

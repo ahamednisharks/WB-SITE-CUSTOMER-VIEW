@@ -2,25 +2,27 @@
 
 import { useState } from "react";
 import { AddressText, DetailsForm, DetailsUnavailable } from "@/components/account/DetailsForm";
-import { quietButton } from "@/components/account/form";
+import { ErrorText, quietButton, useAction } from "@/components/account/form";
 import { SignIn, type useSignInLoader } from "@/components/account/SignIn";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { hasOrderDetails, MAX_ADDRESSES, useAuth, type Address, type Customer } from "@/lib/auth";
 import { formatPrice } from "@/lib/price";
 
-type OrderHref = (deliverTo: { customer: Customer; address: Address }) => string;
+/** Saves the order. If it throws, the error's message is shown. */
+type PlaceOrder = (addressId: number) => Promise<void>;
 
 function Confirm({
   customer,
   addresses,
   total,
-  orderHref,
+  onPlaceOrder,
 }: {
   customer: Customer;
   addresses: Address[];
   total: number;
-  orderHref: OrderHref;
+  onPlaceOrder: PlaceOrder;
 }) {
+  const { busy, error, run } = useAction();
   const [chosenId, setChosenId] = useState<number | null>(null);
   const [editing, setEditing] = useState<"profile" | "address" | null>(null);
   // The default comes first, and is used until they choose another.
@@ -69,6 +71,7 @@ function Confirm({
                   type="radio"
                   name="deliver-to"
                   checked={address.id === chosen.id}
+                  disabled={busy}
                   onChange={() => setChosenId(address.id)}
                   className="mt-1 h-4 w-4 shrink-0 accent-clay"
                 />
@@ -87,15 +90,16 @@ function Confirm({
       <div className="shrink-0 rounded-t-[2rem] bg-ivory px-5 pb-5 pt-5 shadow-[0_-18px_36px_-28px_rgb(var(--rgb-ink)/0.5)] sm:px-6">
         <p className="text-xs text-ink-dim">Total</p>
         <p className="font-display text-3xl leading-tight">{formatPrice(total)}</p>
-        <a
-          href={orderHref({ customer, address: chosen })}
-          target="_blank"
-          rel="noreferrer"
-          className="btn-sun mt-4 flex items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-base font-semibold"
+        <ErrorText>{error}</ErrorText>
+        <button
+          type="button"
+          onClick={() => run(() => onPlaceOrder(chosen.id))}
+          disabled={busy}
+          className="btn-sun mt-4 flex w-full items-center justify-center gap-2.5 rounded-2xl px-6 py-4 text-base font-semibold disabled:opacity-60"
         >
           <WhatsAppIcon className="h-5 w-5" />
-          Send order on WhatsApp
-        </a>
+          {busy ? "Placing your order…" : "Place order on WhatsApp"}
+        </button>
       </div>
     </>
   );
@@ -105,12 +109,12 @@ function Confirm({
 export function Checkout({
   loader,
   total,
-  orderHref,
+  onPlaceOrder,
   onBack,
 }: {
   loader: ReturnType<typeof useSignInLoader>;
   total: number;
-  orderHref: OrderHref;
+  onPlaceOrder: PlaceOrder;
   onBack: () => void;
 }) {
   const auth = useAuth();
@@ -122,7 +126,7 @@ export function Checkout({
     }
     const { customer } = auth;
     if (customer.addresses && hasOrderDetails(customer)) {
-      return <Confirm customer={customer} addresses={customer.addresses} total={total} orderHref={orderHref} />;
+      return <Confirm customer={customer} addresses={customer.addresses} total={total} onPlaceOrder={onPlaceOrder} />;
     }
     return (
       <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain px-5 pb-6 pt-1 sm:px-6">
